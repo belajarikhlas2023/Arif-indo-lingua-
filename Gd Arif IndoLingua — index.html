@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Arif IndoLingua — BIPA 1–6 (A1–C2) French-Indonesian Tutor</title>
+  <style>
+    /* =========================================================================
+       SAMSUNG ONE UI DESIGN SYSTEM (ZERO-DEPENDENCY, MOBILE-FIRST)
+       ========================================================================= */
+    :root {
+      --bg-app: #F5F6F8;
+      --bg-card: #FFFFFF;
+      --bg-surface: #EBEEF2;
+      --bg-header: rgba(245, 246, 248, 0.96);
+      --bg-nav: rgba(255, 255, 255, 0.98);
+      --text-primary: #111318;
+      --text-secondary: #434B57;
+      --text-muted: #6C7582;
+      --border-subtle: rgba(17, 19, 24, 0.08);
+      --accent: #0381FE;
+      --accent-hover: #006CE0;
+      --accent-soft: rgba(3, 129, 254, 0.12);
+      --accent-border: rgba(3, 129, 254, 0.28);
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #F59E0B;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.13);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.07);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.18);
+      --radius-squircle: 22px;
+      --radius-md: 15px;
+      --radius-pill: 9999px;
+    }
+
+    html.dark {
+      --bg-app: #000000;
+      --bg-card: #1C1C1E;
+      --bg-surface: #27282E;
+      --bg-header: rgba(0, 0, 0, 0.95);
+      --bg-nav: rgba(28, 28, 30, 0.98);
+      --text-primary: #F3F4F6;
+      --text-secondary: #D1D5DB;
+      --text-muted: #9CA3AF;
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --accent: #3898FF;
+      --accent-hover: #1D82F5;
+      --accent-soft: rgba(56, 152, 255, 0.16);
+      --accent-border: rgba(56, 152, 255, 0.34);
+      --success-soft: rgba(16, 185, 129, 0.18);
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%; width: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-app); color: var(--text-primary);
+    }
+
+    .app-shell {
+      display: flex; flex-direction: column; height: 100dvh; width: 100%;
+      position: relative; overflow-x: hidden;
+    }
+
+    /* Diagnostic overlay so runtime errors never leave a blank black screen */
+    #diag-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: #0B0D12; color: #F9FAFB; padding: 20px; overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    #diag-overlay.active { display: block; }
+    #diag-overlay h2 { font-size: 16px; color: #F87171; margin-bottom: 10px; }
+    #diag-overlay pre {
+      white-space: pre-wrap; word-break: break-word; background: #161B22;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 14px;
+      font-size: 12px; line-height: 1.5; color: #E5E7EB;
+    }
+    #diag-reload-btn {
+      margin-top: 12px; padding: 10px 16px; border-radius: 999px; border: none;
+      background: #0381FE; color: #FFF; font-weight: 700; cursor: pointer;
+    }
+
+    /* ---------------- 1. TOP HEADER ---------------- */
+    .oneui-header {
+      flex-shrink: 0; background: var(--bg-header);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle); z-index: 30;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .header-inner {
+      max-width: 920px; margin: 0 auto; padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; cursor: pointer; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 11px; background: var(--accent); color: #FFF;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-weight: 800; font-size: 14px; box-shadow: 0 3px 10px rgba(3, 129, 254, 0.25);
+    }
+    .brand-text { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+    .brand-title-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .brand-title {
+      font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+      white-space: nowrap; color: var(--text-primary);
+    }
+    .turbo-badge {
+      font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: var(--radius-pill);
+      background: var(--success-soft); color: var(--success); white-space: nowrap; flex-shrink: 0;
+    }
+    .turbo-badge.deep { background: var(--accent-soft); color: var(--accent); }
+    .brand-subtitle {
+      font-size: 10.5px; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .lang-pill {
+      display: inline-flex; align-items: center; background: var(--bg-surface);
+      padding: 2px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle);
+    }
+    .lang-pill button {
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 10.5px; font-weight: 700; padding: 4px 7px; border-radius: var(--radius-pill);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .lang-pill button.active {
+      background: var(--bg-card); color: var(--accent); box-shadow: var(--shadow-sm);
+    }
+
+    .circle-btn {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--bg-card);
+      border: 1px solid var(--border-subtle); color: var(--text-primary);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative; flex-shrink: 0; transition: transform 0.1s ease;
+    }
+    .circle-btn:active { transform: scale(0.92); }
+    .key-status-dot {
+      position: absolute; top: 1px; right: 1px; width: 8px; height: 8px;
+      border-radius: 50%; border: 1.5px solid var(--bg-card); background: var(--danger);
+    }
+    .key-status-dot.ready { background: var(--success); }
+
+    .voice-warn {
+      background: var(--warning-soft); color: var(--text-primary); font-size: 11px;
+      text-align: center; padding: 5px 12px; border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ---------------- 2. MAIN VIEWPORT ---------------- */
+    .main-viewport {
+      flex: 1; overflow-y: auto; padding: 12px 12px 104px; contain: content;
+    }
+    .main-viewport.tutor-active { padding-bottom: 196px; }
+    .content-container {
+      max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;
+    }
+
+    /* Level Selector */
+    .level-bar {
+      display: flex; align-items: center; gap: 6px; overflow-x: auto;
+      padding: 4px 2px; scrollbar-width: none;
+    }
+    .level-bar::-webkit-scrollbar { display: none; }
+    .level-pill {
+      flex-shrink: 0; border: 1px solid var(--border-subtle); background: var(--bg-card);
+      color: var(--text-secondary); padding: 7px 14px; border-radius: var(--radius-pill);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex;
+      align-items: center; gap: 5px; box-shadow: var(--shadow-sm); transition: all 0.15s ease;
+    }
+    .level-pill.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .level-pill .done-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+    .level-pill.active .done-dot { background: #FFF; }
+
+    /* Live Search Bar */
+    .search-bar-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .search-bar-input {
+      width: 100%; padding: 9px 36px 9px 34px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle); background: var(--bg-card);
+      color: var(--text-primary); font-size: 13px; outline: none; font-family: inherit;
+      box-shadow: var(--shadow-sm); transition: border-color 0.15s ease;
+    }
+    .search-bar-input:focus { border-color: var(--accent); }
+    .search-bar-icon {
+      position: absolute; left: 12px; font-size: 13px; color: var(--text-muted); pointer-events: none;
+    }
+    .search-clear-btn {
+      position: absolute; right: 10px; border: none; background: var(--bg-surface);
+      color: var(--text-muted); width: 20px; height: 20px; border-radius: 50%;
+      font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .unit-chip {
+      display: inline-flex; align-items: center; font-size: 10px; font-weight: 800;
+      padding: 2px 8px; border-radius: var(--radius-pill);
+      background: var(--bg-surface); color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Unit Filter Pills & Visual Color Swatches */
+    .unit-filter-bar {
+      display: flex; align-items: center; gap: 6px; overflow-x: auto;
+      padding: 2px 0 4px; scrollbar-width: none;
+    }
+    .unit-filter-bar::-webkit-scrollbar { display: none; }
+    .unit-pill {
+      flex-shrink: 0; border: 1px solid var(--border-subtle); background: var(--bg-app);
+      color: var(--text-secondary); padding: 5px 11px; border-radius: var(--radius-pill);
+      font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .unit-pill.active {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);
+    }
+    .color-swatch {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid rgba(17, 19, 24, 0.18); box-shadow: inset 0 1px 3px rgba(0,0,0,0.12);
+      display: inline-block;
+    }
+    html.dark .color-swatch { border-color: rgba(255,255,255,0.28); }
+    .vocab-word-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .sub-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 0 2px;
+    }
+    .speed-group {
+      display: inline-flex; align-items: center; gap: 4px; background: var(--bg-surface);
+      padding: 3px; border-radius: var(--radius-pill);
+    }
+    .speed-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); cursor: pointer;
+    }
+    .speed-btn.active { background: var(--bg-card); color: var(--accent); box-shadow: var(--shadow-sm); }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-squircle); padding: 15px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card-title { font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--text-primary); }
+    .card-subtitle { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
+    .section-label {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent);
+    }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-flex; align-items: center; font-size: 10px; font-weight: 700;
+      padding: 2px 8px; border-radius: var(--radius-pill); white-space: nowrap;
+    }
+    .badge-baku { background: var(--accent-soft); color: var(--accent); }
+    .badge-netral { background: var(--success-soft); color: var(--success); }
+    .badge-santai { background: var(--warning-soft); color: var(--warning); }
+    .ai-added-badge {
+      font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: var(--radius-pill);
+      background: var(--accent-soft); color: var(--accent);
+    }
+
+    .tts-btn, .mic-btn, .copy-btn {
+      width: 33px; height: 33px; border-radius: 50%; border: 1px solid var(--border-subtle);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; font-size: 14px; transition: transform 0.1s ease;
+    }
+    .tts-btn { background: var(--success-soft); color: var(--success); }
+    .tts-btn, .copy-btn {
+      width: 33px; height: 33px; border-radius: 50%; border: 1px solid var(--border-subtle);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; font-size: 14px; transition: transform 0.1s ease;
+    }
+    .tts-btn { background: var(--success-soft); color: var(--success); }
+    .copy-btn { background: var(--bg-surface); color: var(--text-secondary); font-size: 13px; }
+    .tts-btn:active, .copy-btn:active { transform: scale(0.9); }
+    .tts-btn.speaking { animation: pulseSpeak 1s infinite; }
+
+    @keyframes pulseSpeak {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); background: rgba(16, 185, 129, 0.35); }
+    }
+
+    .ai-inline-btn {
+      border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent);
+      font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: var(--radius-pill);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .ai-inline-btn:active { transform: scale(0.96); }
+
+    /* Vocab Grid */
+    .vocab-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px;
+    }
+    .vocab-item {
+      background: var(--bg-app); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .vocab-word { font-size: 15px; font-weight: 800; color: var(--text-primary); }
+    .vocab-ipa { font-size: 11px; color: var(--text-muted); font-family: ui-monospace, monospace; }
+    .vocab-meaning { font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+    .vocab-ex {
+      border-top: 1px solid var(--border-subtle); padding-top: 7px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; font-size: 12px;
+    }
+
+    .example-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: var(--radius-md); background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ling-table {
+      width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px;
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle);
+    }
+    .ling-table th, .ling-table td {
+      padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border-subtle);
+    }
+    .ling-table th { background: var(--bg-surface); font-weight: 800; }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%; text-align: left; padding: 10px 13px; border-radius: 14px;
+      border: 1px solid var(--border-subtle); background: var(--bg-app);
+      color: var(--text-primary); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .quiz-option.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .quiz-option.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+    /* ---------------- 3. TUTOR CHAT STYLES ---------------- */
+    .msg-row-user { display: flex; justify-content: flex-end; }
+    .bubble-user {
+      max-width: 86%; background: #0381FE; color: #FFF;
+      border-radius: var(--radius-squircle); border-bottom-right-radius: 6px;
+      padding: 11px 15px; font-size: 13.5px; line-height: 1.5; box-shadow: var(--shadow-sm);
+    }
+    .msg-row-model { display: flex; justify-content: flex-start; }
+    .bubble-model {
+      width: 100%; background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-squircle); padding: 14px 15px; box-shadow: var(--shadow-sm);
+    }
+    .model-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border-subtle); gap: 8px;
+    }
+    .model-chip {
+      font-size: 10px; font-weight: 700; color: var(--accent); background: var(--accent-soft);
+      padding: 2px 8px; border-radius: var(--radius-pill);
+    }
+    .latency-chip {
+      font-size: 10px; font-weight: 700; color: var(--success); background: var(--success-soft);
+      padding: 2px 6px; border-radius: var(--radius-pill);
+    }
+    .prose-body { font-size: 13.5px; line-height: 1.62; color: var(--text-primary); word-wrap: break-word; }
+    .prose-body strong { font-weight: 700; }
+    .stream-cursor { color: var(--accent); font-weight: 800; animation: blink 0.7s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .quick-prompts { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .quick-prompts::-webkit-scrollbar { display: none; }
+    .quick-chip {
+      flex-shrink: 0; font-size: 11.5px; font-weight: 600; color: var(--text-primary);
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      padding: 6px 12px; border-radius: var(--radius-pill); cursor: pointer;
+    }
+
+    /* ---------------- 4. FLOATING DOCK & 5-TAB CAPSULE NAV ---------------- */
+    .bottom-dock {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, var(--bg-app) 84%, rgba(245, 246, 248, 0));
+      padding: 6px 10px calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 35;
+    }
+    html.dark .bottom-dock { background: linear-gradient(to top, var(--bg-app) 84%, rgba(0, 0, 0, 0)); }
+    .dock-inner { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; }
+
+    .composer-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-squircle); padding: 8px 12px; box-shadow: var(--shadow-md);
+    }
+    .composer-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 5px; margin-bottom: 4px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .mini-pill-toggle {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+      border-radius: var(--radius-pill); border: none; background: var(--bg-surface);
+      color: var(--text-muted); font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+    .mini-pill-toggle.turbo-on { background: var(--success-soft); color: var(--success); }
+    .composer-input-row { display: flex; align-items: flex-end; gap: 7px; }
+    .composer-textarea {
+      flex: 1; border: none; background: transparent; color: var(--text-primary);
+      font-family: inherit; font-size: 13.5px; line-height: 1.4;
+      min-height: 36px; max-height: 105px; resize: none; padding: 6px 2px; outline: none;
+    }
+    .send-btn {
+      width: 37px; height: 37px; border-radius: 50%; border: none;
+      background: #0381FE; color: #FFF; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .send-btn.stop { background: var(--danger); }
+
+    .capsule-nav {
+      background: var(--bg-nav); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill); padding: 4px;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px;
+      box-shadow: var(--shadow-sm); width: 100%;
+    }
+    .nav-tab {
+      border: none; background: transparent; color: var(--text-muted);
+      border-radius: var(--radius-pill); padding: 6px 2px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; cursor: pointer; min-width: 0; overflow: hidden;
+    }
+    .nav-tab.active { background: var(--accent-soft); color: var(--accent); }
+    .nav-tab span {
+      font-size: clamp(9px, 2.4vw, 11.5px); font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: center;
+    }
+    .nav-tab.active span { font-weight: 800; }
+
+    /* ---------------- 5. MODALS & TOAST ---------------- */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px); display: none; align-items: center;
+      justify-content: center; padding: 14px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 470px; background: var(--bg-card);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-squircle);
+      padding: 18px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column;
+      gap: 11px; max-height: 92dvh; overflow-y: auto;
+    }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; }
+    .modal-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: var(--bg-surface); color: var(--text-primary); font-size: 18px; cursor: pointer;
+    }
+    .field-label {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-muted); margin-bottom: 4px; display: block;
+    }
+    .modal-input, .modal-select {
+      width: 100%; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border-subtle);
+      background: var(--bg-surface); color: var(--text-primary); font-size: 13px; outline: none; font-family: inherit;
+    }
+    .gemini-quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+    .model-preset-btn {
+      text-align: left; padding: 8px 10px; border-radius: 12px;
+      border: 1px solid var(--border-subtle); background: var(--bg-surface);
+      color: var(--text-primary); cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .model-preset-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .model-preset-name { font-size: 11.5px; font-weight: 800; }
+    .model-preset-tag { font-size: 10px; color: var(--text-muted); }
+
+    .speed-card {
+      background: var(--bg-surface); border-radius: 15px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .switch-btn {
+      width: 44px; height: 25px; border-radius: var(--radius-pill); border: none;
+      background: var(--text-muted); position: relative; cursor: pointer; flex-shrink: 0;
+    }
+    .switch-btn.on { background: var(--success); }
+    .switch-knob {
+      position: absolute; top: 3px; left: 3px; width: 19px; height: 19px;
+      border-radius: 50%; background: #FFF; transition: transform 0.2s ease;
+    }
+    .switch-btn.on .switch-knob { transform: translateX(19px); }
+
+    .modal-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; margin-top: 2px; }
+    .btn-primary-pill {
+      padding: 8px 14px; border-radius: var(--radius-pill); border: none;
+      background: var(--accent); color: #FFF; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary-pill:disabled { opacity: 0.6; cursor: wait; }
+    .btn-secondary-pill {
+      padding: 8px 12px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle); background: var(--bg-surface);
+      color: var(--text-primary); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .toast-pill {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
+      background: #111318; color: #FFF; padding: 8px 15px; border-radius: var(--radius-pill);
+      font-size: 12px; font-weight: 600; box-shadow: var(--shadow-lg); z-index: 70;
+      display: none; align-items: center; gap: 6px; white-space: nowrap; max-width: 92vw;
+    }
+    html.dark .toast-pill { background: #262932; border: 1px solid rgba(255,255,255,0.14); }
+    .toast-pill.show { display: flex; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 460px) {
+      .header-inner { padding: 8px 10px; gap: 6px; }
+      .brand-icon { width: 30px; height: 30px; font-size: 12px; border-radius: 9px; }
+      .brand-title { font-size: 13.5px; }
+      .turbo-badge, .brand-subtitle { display: none; }
+      .lang-pill button { padding: 4px 6px; font-size: 10px; }
+      .circle-btn { width: 30px; height: 30px; }
+    }
+  </style>
+  <script>
+    /* Immediate diagnostic overlay so runtime errors never leave a blank black screen */
+    (function () {
+      function showDiag(title, detail) {
+        try {
+          var ov = document.getElementById('diag-overlay');
+          var pre = document.getElementById('diag-pre');
+          if (ov && pre) {
+            pre.textContent = (pre.textContent ? pre.textContent + '\n\n' : '') + title + '\n' + detail;
+            ov.classList.add('active');
+          }
+        } catch (_) {}
+      }
+      window.addEventListener('error', function (ev) {
+        showDiag('Runtime Error', (ev.message || 'Unknown error') + ' @ ' + (ev.filename || 'inline') + ':' + (ev.lineno || 0));
+      });
+      window.addEventListener('unhandledrejection', function (ev) {
+        var r = ev.reason;
+        showDiag('Unhandled Promise Rejection', (r && (r.stack || r.message)) || String(r));
+      });
+    })();
+  </script>
+</head>
+<body>
+  <div id="diag-overlay" role="alert">
+    <h2>Diagnostic — Arif IndoLingua</h2>
+    <pre id="diag-pre"></pre>
+    <button id="diag-reload-btn" type="button" onclick="location.reload()">Recharger / Reload</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-pill">✓ <span id="toast-msg"></span></div>
+
+    <!-- 1. ONE UI TOP HEADER -->
+    <header class="oneui-header">
+      <div class="header-inner">
+        <div class="brand-group" onclick="openApiModal()">
+          <div class="brand-icon">A</div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <span class="brand-title">Arif IndoLingua</span>
+              <span id="header-speed-badge" class="turbo-badge">⚡ TURBO</span>
+            </div>
+            <div id="header-provider-subtitle" class="brand-subtitle">Google Gemini • gemini-3.5-flash-lite</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="lang-pill" role="group" aria-label="Language switcher">
+            <button type="button" id="lang-btn-fr" class="active" onclick="setUILang('fr')">FR</button>
+            <button type="button" id="lang-btn-id" onclick="setUILang('id')">ID</button>
+          </div>
+
+          <button type="button" onclick="openApiModal()" class="circle-btn" aria-label="API Settings" title="API Settings">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+            <span id="api-key-dot" class="key-status-dot"></span>
+          </button>
+
+          <button type="button" onclick="toggleDarkMode()" class="circle-btn" aria-label="Toggle Theme" title="Theme">
+            <svg id="icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="voice-warn" class="voice-warn hidden"></div>
+    </header>
+
+    <!-- 2. MAIN CONTENT VIEWPORT -->
+    <main id="main-viewport" class="main-viewport">
+      <div id="content-container" class="content-container"></div>
+    </main>
+
+    <!-- 3. FLOATING COMPOSER (TUTOR TAB) + 5-TAB CAPSULE NAVIGATION -->
+    <footer class="bottom-dock">
+      <div class="dock-inner">
+        <div id="tutor-composer" class="composer-card hidden">
+          <div class="composer-toolbar">
+            <button type="button" id="btn-turbo-quick" class="mini-pill-toggle turbo-on" onclick="toggleTurboMode()">
+              <span id="turbo-quick-label">⚡ Rapide : ON</span>
+            </button>
+            <button type="button" class="mini-pill-toggle" onclick="clearTutorChat()" id="btn-clear-chat">🗑️ Effacer</button>
+          </div>
+          <div class="composer-input-row">
+            <textarea id="prompt-textarea" class="composer-textarea" rows="1"
+              oninput="autoResizeTextarea(this)" onkeydown="handleComposerKeydown(event)"></textarea>
+            <button type="button" id="btn-send" class="send-btn" onclick="handleSendOrStop()" aria-label="Send">
+              <svg id="icon-send" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <svg id="icon-stop" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="capsule-nav" aria-label="Navigation">
+          <button type="button" onclick="switchTab('vocab')" id="tab-btn-vocab" class="nav-tab active">
+            <span>🗂️</span><span id="tab-lbl-vocab">Vocab</span>
+          </button>
+          <button type="button" onclick="switchTab('grammar')" id="tab-btn-grammar" class="nav-tab">
+            <span>📖</span><span id="tab-lbl-grammar">Grammaire</span>
+          </button>
+          <button type="button" onclick="switchTab('dialogue')" id="tab-btn-dialogue" class="nav-tab">
+            <span>💬</span><span id="tab-lbl-dialogue">Dialogues</span>
+          </button>
+          <button type="button" onclick="switchTab('quiz')" id="tab-btn-quiz" class="nav-tab">
+            <span>✅</span><span id="tab-lbl-quiz">Quiz</span>
+          </button>
+          <button type="button" onclick="switchTab('tutor')" id="tab-btn-tutor" class="nav-tab">
+            <span>✨</span><span id="tab-lbl-tutor">Demander à Arif</span>
+          </button>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 4. API & MODEL SETTINGS MODAL -->
+  <div id="api-modal" class="modal-backdrop" onclick="if(event.target===this) closeApiModal()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="modal-title">🔑 <span id="modal-title-text">Paramètres API & Modèles</span></div>
+        <button type="button" class="modal-close" onclick="closeApiModal()">&times;</button>
+      </div>
+
+      <div>
+        <label class="field-label" for="provider-select-input" id="lbl-provider">Fournisseur IA</label>
+        <select id="provider-select-input" class="modal-select" onchange="onProviderChange(this.value)">
+          <option value="gemini">Google Gemini API (Default)</option>
+          <option value="openai">OpenAI (ChatGPT)</option>
+          <option value="anthropic">Anthropic Claude</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="custom">Custom / OpenAI-Compatible</option>
+        </select>
+      </div>
+
+      <div id="custom-base-url-group" class="hidden">
+        <label class="field-label" for="custom-base-url-input">Base URL Endpoint</label>
+        <input id="custom-base-url-input" type="text" class="modal-input" placeholder="https://openrouter.ai/api/v1" autocomplete="off" />
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+          <button type="button" class="btn-secondary-pill" style="padding:4px 10px;font-size:11px;" onclick="applyBaseUrlPreset('https://openrouter.ai/api/v1')">OpenRouter</button>
+          <button type="button" class="btn-secondary-pill" style="padding:4px 10px;font-size:11px;" onclick="applyBaseUrlPreset('https://api.groq.com/openai/v1')">Groq</button>
+          <button type="button" class="btn-secondary-pill" style="padding:4px 10px;font-size:11px;" onclick="applyBaseUrlPreset('http://localhost:11434/v1')">Ollama</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" for="custom-api-key-input" id="api-key-label">Clé API</label>
+        <input id="custom-api-key-input" type="password" class="modal-input" placeholder="AIzaSy..." autocomplete="off" />
+      </div>
+
+      <div id="gemini-presets-wrapper">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <label class="field-label" style="margin:0;">Modèles Gemini</label>
+          <button type="button" class="btn-secondary-pill" style="padding:4px 10px;font-size:10.5px;color:var(--accent);" onclick="autoDetectGeminiModels()" id="btn-detect-models">
+            🔍 Auto-Detect
+          </button>
+        </div>
+        <div id="gemini-quick-grid" class="gemini-quick-grid"></div>
+      </div>
+
+      <div>
+        <label class="field-label" for="model-select-input" id="lbl-active-model">Modèle actif</label>
+        <select id="model-select-input" class="modal-select" onchange="onModelSelectChange(this.value)"></select>
+        <label class="field-label" for="custom-model-input" style="margin-top:8px;" id="lbl-custom-model">ID modèle personnalisé</label>
+        <input id="custom-model-input" type="text" class="modal-input" placeholder="gemini-3.5-flash-lite" autocomplete="off" oninput="onCustomModelInput(this.value)" />
+      </div>
+
+      <div class="speed-card">
+        <div>
+          <div style="font-size:12.5px;font-weight:800;" id="lbl-turbo-title">⚡ Mode Turbo (thinkingBudget: 0)</div>
+          <div style="font-size:11px;color:var(--text-muted);" id="lbl-turbo-desc">Fallback automatique si HTTP 400.</div>
+        </div>
+        <button type="button" id="modal-turbo-switch" class="switch-btn on" onclick="toggleTurboMode()" aria-label="Turbo">
+          <span class="switch-knob"></span>
+        </button>
+      </div>
+
+      <p id="cached-model-status" style="font-size:11px;color:var(--text-muted);word-break:break-word;"></p>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary-pill" onclick="testApiConnection()" id="btn-test-conn">Tester</button>
+        <button type="button" class="btn-secondary-pill" onclick="clearCurrentProviderConfig()" id="btn-clear-cfg">Effacer</button>
+        <button type="button" class="btn-primary-pill" onclick="saveProviderConfig()" id="btn-save-cfg">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SAFE HELPERS (DEFINED FIRST — ZERO UNDEFINED ERRORS)
+       ========================================================================= */
+    function safeJSONParse(raw, fallback) {
+      if (!raw || typeof raw !== 'string') return fallback;
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed === null || parsed === undefined ? fallback : parsed;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeGetStorage(key, fallback = '') {
+      try {
+        const val = localStorage.getItem(key);
+        return val === null ? fallback : val;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      if (!el || !msg) return;
+      msg.textContent = String(message ?? '');
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = String(text ?? '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(uiLang === 'fr' ? 'Copié !' : 'Disalin!');
+      } catch (e) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function explainApiError(err, statusCode) {
+      const raw = String(err?.message || err || 'Unknown error');
+      const lower = raw.toLowerCase();
+      if (statusCode === 401 || statusCode === 403 || lower.includes('api key')) {
+        return uiLang === 'fr' ? 'Clé API invalide ou non autorisée.' : 'API Key tidak valid atau tidak diizinkan.';
+      }
+      if (statusCode === 404 || lower.includes('not found')) {
+        return uiLang === 'fr' ? `Modèle introuvable (404) : ${raw}` : `Model tidak ditemukan (404): ${raw}`;
+      }
+      if (statusCode === 429 || lower.includes('quota') || lower.includes('rate')) {
+        return uiLang === 'fr' ? 'Limite de quota dépassée (429).' : 'Batas kuota terlampaui (429).';
+      }
+      if (lower.includes('failed to fetch') || lower.includes('network')) {
+        return uiLang === 'fr' ? 'Erreur réseau / CORS. Vérifiez votre connexion ou utilisez un navigateur complet.' : 'Gagal terhubung (CORS/Jaringan). Periksa koneksi atau buka di browser penuh.';
+      }
+      return raw;
+    }
+
+    /* =========================================================================
+       2. BILINGUAL I18N DICTIONARY (FR / ID)
+       ========================================================================= */
+    const I18N = {
+      fr: {
+        tabs: { vocab: 'Vocab', grammar: 'Grammaire', dialogue: 'Dialogues', quiz: 'Quiz', tutor: 'Demander à Arif' },
+        speedNormal: '1.0× Normal', speedSlow: '0.75× Lent', audioLbl: 'Audio :',
+        progress: (n) => `${n} / 6 niveaux BIPA validés`,
+        allUnits: 'Toutes les unités',
+        searchPlaceholder: 'Filtrer vocabulaire, unité, règle ou dialogue...',
+        noResults: 'Aucun résultat trouvé pour cette recherche.',
+        modalTitle: 'Paramètres API & Modèles',
+        providerLbl: 'Fournisseur IA', keyLbl: 'Clé API', detectBtn: '🔍 Auto-Detect',
+        activeModelLbl: 'Modèle actif', customModelLbl: 'ID modèle personnalisé',
+        turboTitle: '⚡ Mode Turbo (thinkingBudget: 0)', turboDesc: 'Fallback automatique si HTTP 400.',
+        turboOn: '⚡ Rapide : ON', turboOff: '🧠 Rapide : OFF',
+        testBtn: 'Tester', clearBtn: 'Effacer', saveBtn: 'Enregistrer', clearChat: '🗑️ Effacer',
+        placeholder: 'Posez une question à Arif ou écrivez en indonésien...',
+        aiExplainRule: '✨ Expliquer (Arif)', aiWordExample: '✨ Exemple Arif',
+        aiAnalyzeDialogue: '✨ Analyser (Arif)',
+        addMoreVocab: '+ Tambah Contoh (Arif)', addMoreQuiz: '+ Tambah Soal (Arif)',
+        resetAddedBtn: '↺ Reset Tambahan',
+        addingMsg: 'Arif génère…',
+        addedSuccess: (n) => `✓ ${n} ajoutés par Arif !`,
+        resetDone: 'Ajouts IA réinitialisés.',
+        hideTr: 'Masquer traductions', showTr: 'Afficher traductions',
+        voiceWarn: '⚠️ Aucune voix indonésienne (id-ID) détectée.',
+        quizTitle: (lvl) => `Quiz — ${lvl}`,
+        needKey: 'Veuillez configurer votre clé API (🔑) d\'abord.',
+        quickPrompts: [
+          'Arif, explique tidak vs bukan avec 3 exemples.',
+          'Dialogue au café : baku vs santai.',
+          'Explique les particules sih, deh, dong, kok.',
+          'Corrige : Saya tidak guru, saya bukan makan nasi.'
+        ]
+      },
+      id: {
+        tabs: { vocab: 'Kosakata', grammar: 'Tata Bahasa', dialogue: 'Dialog', quiz: 'Kuis', tutor: 'Tanya Arif' },
+        speedNormal: '1.0× Normal', speedSlow: '0.75× Lambat', audioLbl: 'Audio:',
+        progress: (n) => `${n} / 6 level BIPA selesai`,
+        allUnits: 'Semua Unit',
+        searchPlaceholder: 'Cari kosakata, unit, kaidah, atau dialog...',
+        noResults: 'Tidak ada hasil yang cocok dengan pencarian.',
+        modalTitle: 'Pengaturan API & Model',
+        providerLbl: 'Provider AI', keyLbl: 'Kunci API', detectBtn: '🔍 Deteksi Model',
+        activeModelLbl: 'Model Aktif', customModelLbl: 'Custom Model ID',
+        turboTitle: '⚡ Mode Turbo (thinkingBudget: 0)', turboDesc: 'Fallback otomatis jika terjadi HTTP 400.',
+        turboOn: '⚡ Cepat: ON', turboOff: '🧠 Cepat: OFF',
+        testBtn: 'Tes Koneksi', clearBtn: 'Hapus', saveBtn: 'Simpan', clearChat: '🗑️ Bersihkan',
+        placeholder: 'Tanya Arif tentang bahasa Indonesia...',
+        aiExplainRule: '✨ Jelaskan (Arif)', aiWordExample: '✨ Contoh Arif',
+        aiAnalyzeDialogue: '✨ Analisis (Arif)',
+        addMoreVocab: '+ Tambah Contoh (Arif)', addMoreQuiz: '+ Tambah Soal (Arif)',
+        resetAddedBtn: '↺ Reset Tambahan',
+        addingMsg: 'Arif membuat contoh…',
+        addedSuccess: (n) => `✓ ${n} ditambahkan Arif!`,
+        resetDone: 'Tambahan AI direset.',
+        hideTr: 'Sembunyikan terjemahan', showTr: 'Tampilkan terjemahan',
+        voiceWarn: '⚠️ Suara bahasa Indonesia (id-ID) tidak terdeteksi.',
+        quizTitle: (lvl) => `Kuis — ${lvl}`,
+        needKey: 'Silakan masukkan API Key di Pengaturan (🔑) terlebih dahulu.',
+        quickPrompts: [
+          'Arif, jelaskan perbedaan tidak dan bukan.',
+          'Buatkan dialog di kafe ragam baku dan santai.',
+          'Jelaskan partikel sih, deh, dong, kok.',
+          'Koreksi: Saya tidak guru, saya bukan makan nasi.'
+        ]
+      }
+    };
+
+    /* =========================================================================
+       3. MULTI-PROVIDER AI REGISTRY (GEMINI DEFAULT)
+       ========================================================================= */
+    const GEMINI_PRESETS = [
+      { value: 'gemini-3.5-flash-lite', short: 'Gemini 3.5 Flash-Lite', tag: '⚡ Fastest (Default)', label: 'gemini-3.5-flash-lite (⚡ Fastest)' },
+      { value: 'gemini-4-hydrogen', short: 'Gemini 4 Hydrogen', tag: '🚀 Fast & Versatile', label: 'gemini-4-hydrogen (🚀 Fast)' },
+      { value: 'gemini-3.8-flash', short: 'Gemini 3.8 Flash', tag: '⚖️ Balanced', label: 'gemini-3.8-flash (⚖️ Balanced)' },
+      { value: 'gemini-4-neon', short: 'Gemini 4 Neon', tag: '🧠 Deep Reasoning', label: 'gemini-4-neon (🧠 Deep)' },
+      { value: 'gemini-4-carbon', short: 'Gemini 4 Carbon', tag: '🔬 Complex Analysis', label: 'gemini-4-carbon (🔬 Complex)' }
+    ];
+
+    const PROVIDER_CONFIGS = {
+      gemini: { label: 'Google Gemini', defaultModel: 'gemini-3.5-flash-lite', models: GEMINI_PRESETS.map(p => ({ value: p.value, label: p.label })), keyPlaceholder: 'AIzaSy...', defaultBaseUrl: '' },
+      openai: { label: 'OpenAI', defaultModel: 'gpt-4o-mini', models: [{ value: 'gpt-4o-mini', label: 'gpt-4o-mini' }, { value: 'gpt-4o', label: 'gpt-4o' }, { value: 'o3-mini', label: 'o3-mini' }], keyPlaceholder: 'sk-...', defaultBaseUrl: 'https://api.openai.com/v1' },
+      anthropic: { label: 'Anthropic Claude', defaultModel: 'claude-haiku-4-5', models: [{ value: 'claude-haiku-4-5', label: 'claude-haiku-4-5' }, { value: 'claude-sonnet-4-5', label: 'claude-sonnet-4-5' }, { value: 'claude-opus-4-5', label: 'claude-opus-4-5' }], keyPlaceholder: 'sk-ant-...', defaultBaseUrl: 'https://api.anthropic.com/v1' },
+      deepseek: { label: 'DeepSeek', defaultModel: 'deepseek-chat', models: [{ value: 'deepseek-chat', label: 'deepseek-chat' }, { value: 'deepseek-reasoner', label: 'deepseek-reasoner' }], keyPlaceholder: 'sk-...', defaultBaseUrl: 'https://api.deepseek.com/v1' },
+      custom: { label: 'Custom / OpenAI-Compatible', defaultModel: 'llama-3.3-70b-versatile', models: [{ value: 'llama-3.3-70b-versatile', label: 'llama-3.3-70b-versatile (Groq)' }, { value: 'deepseek/deepseek-chat', label: 'deepseek/deepseek-chat (OpenRouter)' }], keyPlaceholder: 'API Key...', defaultBaseUrl: 'https://openrouter.ai/api/v1' }
+    };
+
+    /* =========================================================================
+       4. COMPLETE BIPA 1–6 (SAHABATKU INDONESIA, KEMENDIKBUD 2019) CURRICULUM
+       ========================================================================= */
+    const CURRICULUM = {
+      A1: {
+        code: 'A1', bipa: 'BIPA 1', source: 'Sahabatku Indonesia BIPA 1 (Kemendikbud 2019)',
+        title: { fr: 'BIPA 1 (A1) — Découverte : Salutations, Sujets, Couleurs, Nombres & Famille', id: 'BIPA 1 (A1) — Pemula: Sapaan, Subjek, Warna, Angka & Keluarga' },
+        units: [
+          { num: 1, label: { fr: 'U1 Sapaan', id: 'U1 Sapaan' } },
+          { num: 2, label: { fr: 'U2 Sujets', id: 'U2 Subjek' } },
+          { num: 3, label: { fr: 'U3 Couleurs', id: 'U3 Warna' } },
+          { num: 4, label: { fr: 'U4 Nombres & Temps', id: 'U4 Angka & Waktu' } },
+          { num: 5, label: { fr: 'U5 Famille & Repas', id: 'U5 Keluarga & Makan' } }
+        ],
+        vocab: [
+          // Unit 1: Sapaan & Perkenalan
+          { unit: 1, word: 'Selamat pagi', ipa: '/səˈlamat ˈpaɡi/', fr: 'Bonjour (matin, 00h–10h)', id: 'Sapaan pagi (00–10)', reg: 'Formel/Baku', ex: 'Selamat pagi, Pak!', exFr: 'Bonjour, Monsieur !', exId: 'Sapaan sopan pagi hari.' },
+          { unit: 1, word: 'Selamat siang', ipa: '/səˈlamat ˈsiaŋ/', fr: 'Bonjour (midi, 10h–15h)', id: 'Sapaan siang (10–15)', reg: 'Formel/Baku', ex: 'Selamat siang, Ibu Sari.', exFr: 'Bonjour, Madame Sari.', exId: 'Sapaan tengah hari.' },
+          { unit: 1, word: 'Selamat sore', ipa: '/səˈlamat ˈsore/', fr: 'Bonsoir (après-midi, 15h–18h)', id: 'Sapaan sore (15–18)', reg: 'Formel/Baku', ex: 'Selamat sore semuanya!', exFr: 'Bonsoir à tous !', exId: 'Sapaan menjelang senja.' },
+          { unit: 1, word: 'Selamat malam', ipa: '/səˈlamat ˈmalam/', fr: 'Bonsoir / Bonne nuit (18h+)', id: 'Sapaan malam (18+)', reg: 'Formel/Baku', ex: 'Selamat malam, tidur nyenyak.', exFr: 'Bonne nuit, dormez bien.', exId: 'Sapaan malam hari.' },
+          { unit: 1, word: 'Apa kabar?', ipa: '/ˈapa ˈkabar/', fr: 'Comment allez-vous ?', id: 'Menanyakan kabar', reg: 'Courant/Netral', ex: 'Apa kabar hari ini?', exFr: 'Comment allez-vous aujourd\'hui ?', exId: 'Sapaan umum.' },
+          { unit: 1, word: 'Terima kasih / Makasih', ipa: '/təˈrima ˈkasih / maˈkasih/', fr: 'Merci (baku / familier)', id: 'Ungkapan terima kasih', reg: 'Courant/Netral', ex: 'Terima kasih banyak! / Makasih ya!', exFr: 'Merci beaucoup ! / Merci bien !', exId: 'Baku & santai.' },
+          { unit: 1, word: 'Permisi / Maaf', ipa: '/pərˈmisi / ˈmaaf/', fr: 'Excusez-moi / Pardon', id: 'Meminta izin / maaf', reg: 'Formel/Baku', ex: 'Permisi, saya mau lewat.', exFr: 'Excusez-moi, je voudrais passer.', exId: 'Kesopanan dasar.' },
+          { unit: 1, word: 'Nama saya...', ipa: '/ˈnama ˈsaja/', fr: 'Je m\'appelle...', id: 'Memperkenalkan nama', reg: 'Courant/Netral', ex: 'Nama saya Camille, dari Prancis.', exFr: 'Je m\'appelle Camille, de France.', exId: 'Perkenalan diri.' },
+
+          // Unit 2: Pengenalan Subjek / Kata Ganti Orang
+          { unit: 2, word: 'Saya', ipa: '/ˈsaja/', fr: 'Je / Moi (formel, neutre, poli)', id: 'Orang ke-1 tunggal (baku/netral)', reg: 'Formel/Baku', ex: 'Saya belajar bahasa Indonesia.', exFr: 'J\'apprends l\'indonésien.', exId: 'Aman dipakai ke siapa saja.' },
+          { unit: 2, word: 'Aku', ipa: '/ˈaku/', fr: 'Je / Moi (familier, entre amis)', id: 'Orang ke-1 tunggal (akrab)', reg: 'Familier/Santai', ex: 'Aku mau beli kopi dulu.', exFr: 'Je vais m\'acheter un café.', exId: 'Teman sebaya & keluarga dekat.' },
+          { unit: 2, word: 'Kamu', ipa: '/ˈkamu/', fr: 'Tu / Toi (familier)', id: 'Orang ke-2 tunggal (akrab)', reg: 'Familier/Santai', ex: 'Kamu berasal dari mana?', exFr: 'Tu viens d\'où ?', exId: 'Teman sebaya / lebih muda.' },
+          { unit: 2, word: 'Anda', ipa: '/ˈanda/', fr: 'Vous (formel, neutre)', id: 'Orang ke-2 tunggal (formal)', reg: 'Formel/Baku', ex: 'Apakah Anda suka kopi Bali?', exFr: 'Aimez-vous le café de Bali ?', exId: 'Orang baru / lebih tua.' },
+          { unit: 2, word: 'Dia / Beliau', ipa: '/ˈdia / bəˈliau/', fr: 'Il / Elle (neutre / très respectueux)', id: 'Orang ke-3 tunggal (netral / hormat)', reg: 'Courant/Netral', ex: 'Beliau adalah dosen saya.', exFr: 'Il/Elle (personne respectée) est mon professeur.', exId: 'Beliau khusus tokoh dihormati.' },
+          { unit: 2, word: 'Kita (inclusif)', ipa: '/ˈkita/', fr: 'Nous (toi + moi inclus !)', id: 'Orang ke-1 jamak (inklusif)', reg: 'Courant/Netral', ex: 'Ayo kita makan bersama!', exFr: 'Mangeons ensemble (toi et moi) !', exId: 'Lawan bicara ikut serta.' },
+          { unit: 2, word: 'Kami (exclusif)', ipa: '/ˈkami/', fr: 'Nous (sans toi !)', id: 'Orang ke-1 jamak (eksklusif)', reg: 'Formel/Baku', ex: 'Kami tinggal di Paris.', exFr: 'Nous habitons à Paris (pas toi).', exId: 'Lawan bicara tidak ikut.' },
+          { unit: 2, word: 'Kalian', ipa: '/kaˈlian/', fr: 'Vous (pluriel, plusieurs personnes)', id: 'Orang ke-2 jamak', reg: 'Familier/Santai', ex: 'Kalian mau pergi ke pantai?', exFr: 'Vous voulez aller à la plage ?', exId: 'Banyak lawan bicara.' },
+          { unit: 2, word: 'Mereka', ipa: '/məˈreka/', fr: 'Ils / Elles', id: 'Orang ke-3 jamak', reg: 'Courant/Netral', ex: 'Mereka sedang belajar di kelas.', exFr: 'Ils/Elles étudient en classe.', exId: 'Kelompok orang lain.' },
+
+          // Unit 3: Pengenalan Warna (Visual Swatches + Hukum DM)
+          { unit: 3, color: '#EF4444', word: 'Merah', ipa: '/ˈmerah/', fr: 'Rouge', id: 'Warna merah', reg: 'Courant/Netral', ex: 'Baju merah itu sangat bagus.', exFr: 'Cette chemise rouge est très belle.', exId: 'Hukum DM: baju + merah.' },
+          { unit: 3, color: '#2563EB', word: 'Biru', ipa: '/ˈbiru/', fr: 'Bleu', id: 'Warna biru', reg: 'Courant/Netral', ex: 'Langit hari ini biru cerah.', exFr: 'Le ciel est d\'un bleu clair.', exId: 'Hukum DM.' },
+          { unit: 3, color: '#FACC15', word: 'Kuning', ipa: '/ˈkuniŋ/', fr: 'Jaune', id: 'Warna kuning', reg: 'Courant/Netral', ex: 'Saya suka bunga kuning.', exFr: 'J\'aime les fleurs jaunes.', exId: 'Hukum DM.' },
+          { unit: 3, color: '#16A34A', word: 'Hijau', ipa: '/ˈhidʒau/', fr: 'Vert', id: 'Warna hijau', reg: 'Courant/Netral', ex: 'Sawah di Ubud berwarna hijau.', exFr: 'Les rizières d\'Ubud sont vertes.', exId: 'Alam.' },
+          { unit: 3, color: '#111827', word: 'Hitam', ipa: '/ˈhitam/', fr: 'Noir', id: 'Warna hitam', reg: 'Courant/Netral', ex: 'Kucing hitam itu tidur.', exFr: 'Le chat noir dort.', exId: 'Hukum DM: kucing + hitam.' },
+          { unit: 3, color: '#FFFFFF', word: 'Putih', ipa: '/ˈputih/', fr: 'Blanc', id: 'Warna putih', reg: 'Courant/Netral', ex: 'Dia memakai kemeja putih.', exFr: 'Il porte une chemise blanche.', exId: 'Hukum DM.' },
+          { unit: 3, color: '#8B4513', word: 'Cokelat', ipa: '/ˈtʃokəlat/', fr: 'Marron / Brun', id: 'Warna cokelat', reg: 'Courant/Netral', ex: 'Tas cokelat saya ada di meja.', exFr: 'Mon sac marron est sur la table.', exId: 'Benda.' },
+          { unit: 3, color: '#F97316', word: 'Oranye', ipa: '/oˈraɲə/', fr: 'Orange', id: 'Warna oranye', reg: 'Courant/Netral', ex: 'Buah jeruk itu berwarna oranye.', exFr: 'Cette orange est de couleur orange.', exId: 'Warna cerah.' },
+          { unit: 3, color: '#9333EA', word: 'Ungu', ipa: '/ˈuŋu/', fr: 'Violet', id: 'Warna ungu', reg: 'Courant/Netral', ex: 'Dia membeli gaun ungu.', exFr: 'Elle achète une robe violette.', exId: 'Pakaian.' },
+          { unit: 3, color: '#F472B6', word: 'Merah muda', ipa: '/ˈmerah ˈmuda/', fr: 'Rose (litt. rouge jeune)', id: 'Warna merah muda', reg: 'Courant/Netral', ex: 'Sepatu merah muda ini lucu.', exFr: 'Ces chaussures roses sont mignonnes.', exId: 'Warna turunan.' },
+          { unit: 3, color: '#6B7280', word: 'Abu-abu', ipa: '/ˈabu ˈabu/', fr: 'Gris', id: 'Warna abu-abu', reg: 'Courant/Netral', ex: 'Awan abu-abu tanda akan hujan.', exFr: 'Des nuages gris annoncent la pluie.', exId: 'Cuaca.' },
+
+          // Unit 4: Angka, Hari, Bulan & Waktu
+          { unit: 4, word: 'Angka 0–10', ipa: '/nol – səˈpuluh/', fr: '0 nol, 1 satu, 2 dua, 3 tiga, 4 empat, 5 lima, 6 enam, 7 tujuh, 8 delapan, 9 sembilan, 10 sepuluh', id: 'Bilangan dasar 0–10', reg: 'Courant/Netral', ex: 'Saya punya dua kucing.', exFr: 'J\'ai deux chats.', exId: 'Penjumlahan.' },
+          { unit: 4, word: 'Puluhan & Ratusan', ipa: '/puˈluhan & raˈtusan/', fr: '20 dua puluh, 50 lima puluh, 100 seratus, 1.000 seribu', id: 'Bilangan besar', reg: 'Courant/Netral', ex: 'Harga kopi ini dua puluh ribu rupiah.', exFr: 'Ce café coûte vingt mille roupies.', exId: 'Harga rupiah.' },
+          { unit: 4, word: 'Hari (Senin–Minggu)', ipa: '/ˈhari/', fr: 'Senin (lun), Selasa (mar), Rabu (mer), Kamis (jeu), Jumat (ven), Sabtu (sam), Minggu (dim)', id: 'Nama-nama hari', reg: 'Courant/Netral', ex: 'Hari ini hari Jumat.', exFr: 'Aujourd\'hui c\'est vendredi.', exId: 'Kalender.' },
+          { unit: 4, word: 'Bulan & Waktu', ipa: '/ˈbulan & ˈwaktu/', fr: 'Januari–Desember • pagi (matin), siang (midi), sore (après-midi), malam (nuit)', id: 'Bulan & bagian hari', reg: 'Courant/Netral', ex: 'Kami pergi ke Bali bulan Juli.', exFr: 'Nous allons à Bali en juillet.', exId: 'Waktu.' },
+
+          // Unit 5: Keluarga, Makanan & Minuman
+          { unit: 5, word: 'Keluarga', ipa: '/kəluˈarɡa/', fr: 'Famille', id: 'Kerabat inti', reg: 'Courant/Netral', ex: 'Keluarga saya tinggal di Lyon.', exFr: 'Ma famille habite à Lyon.', exId: 'Dasar.' },
+          { unit: 5, word: 'Ayah / Ibu', ipa: '/ˈajah / ˈibu/', fr: 'Père / Mère', id: 'Orang tua', reg: 'Formel/Baku', ex: 'Ayah dan ibu saya sangat ramah.', exFr: 'Mon père et ma mère sont très aimables.', exId: 'Keluarga inti.' },
+          { unit: 5, word: 'Kakak / Adik', ipa: '/ˈkakaʔ / ˈadiʔ/', fr: 'Aîné(e) / Cadet(te)', id: 'Saudara tua / muda', reg: 'Courant/Netral', ex: 'Kakak saya bekerja di Jakarta.', exFr: 'Mon frère/sœur aîné(e) travaille à Jakarta.', exId: 'Tidak membedakan gender.' },
+          { unit: 5, word: 'Nasi goreng', ipa: '/ˈnasi ˈɡoreŋ/', fr: 'Riz sauté indonésien', id: 'Makanan khas', reg: 'Courant/Netral', ex: 'Saya pesan satu porsi nasi goreng.', exFr: 'Je commande une portion de nasi goreng.', exId: 'Restoran.' },
+          { unit: 5, word: 'Air putih / Kopi / Teh', ipa: '/ˈair ˈputih / ˈkopi / tɛh/', fr: 'Eau plate / Café / Thé', id: 'Minuman sehari-hari', reg: 'Courant/Netral', ex: 'Tolong satu kopi panas dan air putih.', exFr: 'Un café chaud et de l\'eau plate svp.', exId: 'Di kafe.' },
+          { unit: 5, word: 'Makan / Minum', ipa: '/ˈmakan / ˈminum/', fr: 'Manger / Boire', id: 'Kata kerja dasar', reg: 'Courant/Netral', ex: 'Mereka makan malam bersama.', exFr: 'Ils dînent ensemble.', exId: 'Tanpa konjugasi kala.' }
+        ],
+        grammar: [
+          {
+            unit: 2,
+            title: { fr: 'Tableau des Pronoms / Subjets (kita vs kami)', id: 'Tabel Kata Ganti Orang / Subjek (kita vs kami)' },
+            exp: {
+              fr: 'En indonésien, les pronoms ne changent jamais selon la fonction. Attention à la distinction essentielle entre <strong>kita</strong> (nous inclusif : toi + moi) et <strong>kami</strong> (nous exclusif : sans toi).',
+              id: 'Kata ganti orang tidak berubah bentuk. Perhatikan perbedaan penting antara <strong>kita</strong> (inklusif: Anda ikut) dan <strong>kami</strong> (eksklusif: Anda tidak ikut).'
+            },
+            table: [
+              ['Personne / Orang', 'Formel / Baku', 'Familier / Santai', 'Explication / Makna'],
+              ['1re sg (Je / Moi)', 'saya', 'aku', 'saya = poli/neutre ; aku = amis'],
+              ['2e sg (Tu / Vous)', 'Anda / Bapak / Ibu', 'kamu', 'Anda = formel ; kamu = familier'],
+              ['3e sg (Il / Elle)', 'beliau (respect)', 'dia / ia', 'Sans genre (il = elle)'],
+              ['1re pl (Nous inclusif)', 'kita', 'kita', 'Toi/Vous inclus'],
+              ['1re pl (Nous exclusif)', 'kami', 'kami', 'Toi/Vous exclu'],
+              ['2e pl (Vous pluriel)', 'Anda sekalian', 'kalian', 'Plusieurs interlocuteurs'],
+              ['3e pl (Ils / Elles)', 'mereka', 'mereka', 'Neutre']
+            ],
+            examples: [
+              { id: 'Ayo kita minum kopi!', fr: 'Allons boire un café (toi et moi) !', reg: 'Courant/Netral' },
+              { id: 'Kami sudah makan tadi.', fr: 'Nous (pas toi) avons déjà mangé.', reg: 'Formel/Baku' }
+            ]
+          },
+          {
+            unit: 1,
+            title: {
+              fr: 'Ordre SVO & groupe nominal (nom + modificateur)',
+              id: 'Urutan SVO & Frasa Nomina (inti + penjelas)'
+            },
+            exp: {
+              fr: "La phrase suit l'ordre <strong>SVO</strong> sans conjugaison ni genre. Dans le groupe nominal, l'adjectif, la couleur et le possesseur se placent <strong>après</strong> le nom (<em>baju merah</em>, <em>buku saya</em>). Attention : les chiffres et classificateurs se placent <strong>avant</strong> le nom (<em>dua orang guru</em>).",
+              id: 'Kalimat berpola <strong>SVO</strong> tanpa konjugasi maupun gender. Dalam frasa nomina, kata sifat, warna, dan pemilik diletakkan <strong>setelah</strong> kata benda inti (<em>baju merah</em>, <em>buku saya</em>). Pengecualian penting: angka dan penggolong diletakkan <strong>sebelum</strong> kata benda (<em>dua orang guru</em>).'
+            },
+            examples: [
+              { id: 'Baju merah', fr: 'Chemise rouge (nom + couleur)', reg: 'Courant/Netral' },
+              { id: 'Buku saya', fr: 'Mon livre (nom + possesseur)', reg: 'Courant/Netral' },
+              { id: 'Dua orang guru', fr: 'Deux professeurs (nombre + classificateur + nom)', reg: 'Formel/Baku' }
+            ]
+          },
+          {
+            unit: 4,
+            title: { fr: 'Négation : « tidak » vs « bukan » & Mots interrogatifs', id: 'Negasi: tidak vs bukan & Kata Tanya' },
+            exp: {
+              fr: '<strong>tidak</strong> nie un verbe/adjectif. <strong>bukan</strong> nie un nom. Les mots interrogatifs : <em>apa</em> (quoi), <em>siapa</em> (qui), <em>di mana</em> (où), <em>kapan</em> (quand), <em>berapa</em> (combien), <em>bagaimana</em> (comment).',
+              id: '<strong>tidak</strong> menegasi verba/adjektiva. <strong>bukan</strong> menegasi nomina. Kata tanya: <em>apa, siapa, di mana, kapan, berapa, bagaimana</em>.'
+            },
+            examples: [
+              { id: 'Saya tidak minum kopi.', fr: 'Je ne bois pas de café.', reg: 'Courant/Netral' },
+              { id: 'Saya bukan guru.', fr: 'Je ne suis pas professeur.', reg: 'Formel/Baku' }
+            ]
+          }
+        ],
+        dialogue: {
+          unit: 1,
+          title: { fr: 'BIPA 1 — Perkenalan di Bali & Memesan kopi', id: 'BIPA 1 — Perkenalan di Bali & Memesan Kopi' },
+          lines: [
+            { sp: 'Camille', id: 'Selamat pagi, Bu! Apa kabar?', fr: 'Bonjour, Madame ! Comment allez-vous ?' },
+            { sp: 'Ibu Sari', id: 'Selamat pagi! Baik, terima kasih. Nama Anda siapa?', fr: 'Bonjour ! Bien, merci. Comment vous appelez-vous ?' },
+            { sp: 'Camille', id: 'Nama saya Camille. Saya dari Prancis.', fr: 'Je m\'appelle Camille. Je viens de France.' },
+            { sp: 'Ibu Sari', id: 'Senang bertemu Anda! Mau pesan apa hari ini?', fr: 'Ravie de vous rencontrer ! Que voulez-vous commander ?' },
+            { sp: 'Camille', id: 'Saya pesan satu kopi hitam dan satu gelas air putih.', fr: 'Je commande un café noir et un verre d\'eau plate.' },
+            { sp: 'Ibu Sari', id: 'Baik, ditunggu sebentar ya!', fr: 'Très bien, un instant s\'il vous plaît !' }
+          ]
+        },
+        quiz: [
+          { q: { fr: 'Quel pronom utiliser pour dire « Nous (toi et moi) allons à la plage » ?', id: 'Kata ganti yang tepat untuk "Kita (kamu dan saya) pergi ke pantai"?' }, opts: ['Kami', 'Kita', 'Mereka', 'Kalian'], ans: 1 },
+          { q: { fr: 'Comment dire « chemise rouge » (nom + couleur) en indonésien ?', id: 'Bagaimana urutan yang tepat untuk « chemise rouge » (benda + warna)?' }, opts: ['merah baju', 'baju merah', 'baju ini', 'merah itu'], ans: 1 },
+          { q: { fr: 'Négation correcte devant le nom « guru » ?', id: 'Negasi yang tepat sebelum nomina "guru"?' }, opts: ['tidak', 'bukan', 'belum', 'jangan'], ans: 1 },
+          { q: { fr: 'Quelle salutation utiliser à 16h00 ?', id: 'Sapaan yang tepat pada pukul 16.00?' }, opts: ['Selamat pagi', 'Selamat siang', 'Selamat sore', 'Selamat malam'], ans: 2 },
+          { q: { fr: 'Comment dit-on « 20 » en indonésien ?', id: 'Bahasa Indonesia dari angka "20"?' }, opts: ['dua belas', 'dua puluh', 'sepuluh', 'seratus'], ans: 1 }
+        ]
+      },
+      A2: {
+        code: 'A2', bipa: 'BIPA 2', source: 'Sahabatku Indonesia BIPA 2 (Kemendikbud 2019)',
+        title: { fr: 'BIPA 2 (A2) — Quotidien, Directions, Transports & Affixes meN-', id: 'BIPA 2 (A2) — Aktivitas, Arah, Transportasi & Afiks meN-' },
+        units: [
+          { num: 1, label: { fr: 'U1 Quotidien & Arah', id: 'U1 Aktivitas & Arah' } },
+          { num: 2, label: { fr: 'U2 Vêtements & Lieux', id: 'U2 Pakaian & Tempat' } },
+          { num: 3, label: { fr: 'U3 Affixes meN-/ber-', id: 'U3 Afiks meN-/ber-' } },
+          { num: 4, label: { fr: 'U4 Aspects temps', id: 'U4 Aspek Waktu' } }
+        ],
+        vocab: [
+          { unit: 1, word: 'Bangun / Mandi', ipa: '/ˈbaŋun / ˈmandi/', fr: 'Se réveiller / Prendre une douche', id: 'Aktivitas pagi', reg: 'Courant/Netral', ex: 'Saya bangun jam enam lalu mandi.', exFr: 'Je me réveille à 6h puis je prends ma douche.', exId: 'Rutinitas.' },
+          { unit: 1, word: 'Bekerja / Belajar / Belanja', ipa: '/bəˈkərdʒa / bəˈladʒar / bəˈlandʒa/', fr: 'Travailler / Étudier / Faire les courses', id: 'Verba ber-', reg: 'Courant/Netral', ex: 'Ibu belanja di pasar tradisional.', exFr: 'Maman fait les courses au marché.', exId: 'Sehari-hari.' },
+          { unit: 1, word: 'Lurus / Belok kiri / kanan', ipa: '/ˈlurus / ˈbeloʔ ˈkiri ˈkanan/', fr: 'Tout droit / Tourner à gauche / droite', id: 'Petunjuk arah', reg: 'Courant/Netral', ex: 'Lurus saja lalu belok kanan di perempatan.', exFr: 'Tout droit puis à droite au carrefour.', exId: 'Navigasi.' },
+          { unit: 1, word: 'Macet / Obat', ipa: '/ˈmatʃət / ˈobat/', fr: 'Embouteillage / Médicament', id: 'Kota & kesehatan', reg: 'Familier/Santai', ex: 'Jalan macet, saya sudah minum obat.', exFr: 'La route est bouchée, j\'ai pris mon médicament.', exId: 'Sehari-hari.' },
+          { unit: 2, word: 'Kemeja / Celana', ipa: '/kəˈmedʒa / tʃəˈlana/', fr: 'Chemise / Pantalon', id: 'Pakaian', reg: 'Courant/Netral', ex: 'Dia membeli kemeja biru dan celana hitam.', exFr: 'Il achète une chemise bleue et un pantalon noir.', exId: 'Hukum DM.' },
+          { unit: 2, word: 'Stasiun / Bandara / Apotek', ipa: '/staˈsiun / banˈdara / aˈpotək/', fr: 'Gare / Aéroport / Pharmacie', id: 'Tempat umum', reg: 'Formel/Baku', ex: 'Kami naik kereta ke stasiun pusat.', exFr: 'Nous prenons le train vers la gare centrale.', exId: 'Transportasi.' },
+          { unit: 3, word: 'Menulis / Membaca / Memilih', ipa: '/məˈnulis / məmˈbatʃa / məˈmilih/', fr: 'Écrire / Lire / Choisir', id: 'Afiks meN-', reg: 'Formel/Baku', ex: 'Adik menulis surat untuk nenek.', exFr: 'Mon petit frère écrit une lettre à mamie.', exId: 'Luluh k,p,s,t.' },
+          { unit: 4, word: 'Sudah / Belum / Sedang / Akan / Pernah', ipa: '/ˈsudah / bəˈlum / ˈsədaŋ / ˈakan / pərˈnah/', fr: 'Déjà / Pas encore / En train de / Vais / Avoir déjà (exp.)', id: 'Penanda aspek waktu', reg: 'Courant/Netral', ex: 'Saya pernah pergi ke Lombok.', exFr: 'Je suis déjà allé à Lombok.', exId: 'Tanpa konjugasi.' }
+        ],
+        grammar: [
+          {
+            unit: 3,
+            title: { fr: 'Nasalisation morphophonémique « meN- » (k, p, s, t luluh)', id: 'Tabel Nasal meN- (k, p, s, t luluh)' },
+            exp: {
+              fr: 'Les consonnes sourdes <em>k, p, s, t</em> s\'effacent après <strong>meN-</strong>.',
+              id: 'Konsonan awal <em>k, p, s, t</em> luluh setelah prefiks <strong>meN-</strong>.'
+            },
+            table: [
+              ['Initiale', 'Allomorphe', 'Exemple'],
+              ['l, m, n, r, w, y', 'me-', 'lihat → melihat'],
+              ['b, f, v, (p luluh)', 'mem-', 'baca → membaca / pilih → memilih'],
+              ['c, d, j, (t luluh)', 'men-', 'cari → mencari / tulis → menulis'],
+              ['(s luluh)', 'meny-', 'sapu → menyapu'],
+              ['g, h, voyelle, (k luluh)', 'meng-', 'ambil → mengambil / kirim → mengirim']
+            ],
+            examples: [{ id: 'Adik menulis surat.', fr: 'Mon petit frère écrit une lettre.', reg: 'Formel/Baku' }]
+          },
+          {
+            unit: 4,
+            title: { fr: 'Marqueurs aspectuels : sudah, belum, sedang, akan, pernah', id: 'Penanda Aspek: sudah, belum, sedang, akan, pernah' },
+            exp: { fr: 'Pas de conjugaison : placez l\'aspect avant le verbe.', id: 'Tanpa konjugasi: letakkan penanda aspek di depan verba.' },
+            examples: [
+              { id: 'Saya sedang makan siang.', fr: 'Je suis en train de déjeuner.', reg: 'Courant/Netral' },
+              { id: 'Kami akan berangkat besok.', fr: 'Nous partirons demain.', reg: 'Formel/Baku' }
+            ]
+          }
+        ],
+        dialogue: {
+          unit: 1,
+          title: { fr: 'BIPA 2 — Demander son chemin vers la gare', id: 'BIPA 2 — Menanyakan Arah ke Stasiun' },
+          lines: [
+            { sp: 'Claire', id: 'Permisi, Pak. Stasiun kereta ada di mana?', fr: 'Excusez-moi, où est la gare ?' },
+            { sp: 'Budi', id: 'Lurus saja, lalu belok kanan di perempatan.', fr: 'Tout droit, puis tournez à droite au carrefour.' },
+            { sp: 'Claire', id: 'Bisa naik ojek ke sana?', fr: 'Puis-je y aller en ojek (moto-taxi) ?' },
+            { sp: 'Budi', id: 'Bisa sekali, sekitar lima menit.', fr: 'Tout à fait, environ cinq minutes.' }
+          ]
+        },
+        quiz: [
+          { q: { fr: 'Forme active correcte de « tulis » ?', id: 'Bentuk aktif meN- dari "tulis"?' }, opts: ['mentulis', 'menulis', 'betulis', 'mengtulis'], ans: 1 },
+          { q: { fr: 'Forme active correcte de « sapu » ?', id: 'Bentuk aktif meN- dari "sapu"?' }, opts: ['mensapu', 'menyapu', 'mesapu', 'mengsapu'], ans: 1 },
+          { q: { fr: 'Quel mot signifie « pas encore » ?', id: 'Kata yang berarti "pas encore"?' }, opts: ['sudah', 'belum', 'sedang', 'pernah'], ans: 1 },
+          { q: { fr: 'Comment dire « tourner à gauche » ?', id: 'Bahasa Indonesia "tourner à gauche"?' }, opts: ['belok kanan', 'belok kiri', 'lurus saja', 'perempatan'], ans: 1 }
+        ]
+      },
+      B1: {
+        code: 'B1', bipa: 'BIPA 3', source: 'Sahabatku Indonesia BIPA 3 (Kemendikbud 2019)',
+        title: { fr: 'BIPA 3 (B1) — Environnement, Travail & Suffixes -kan/-i', id: 'BIPA 3 (B1) — Lingkungan, Pekerjaan & Sufiks -kan/-i' },
+        units: [
+          { num: 1, label: { fr: 'U1 Travail', id: 'U1 Pekerjaan' } },
+          { num: 2, label: { fr: 'U2 Environnement', id: 'U2 Lingkungan' } }
+        ],
+        vocab: [
+          { unit: 1, word: 'Pengalaman / Kesempatan', ipa: '/pəŋaˈlaman / kəsəmˈpatan/', fr: 'Expérience / Opportunité', id: 'Dunia kerja & pendidikan', reg: 'Formel/Baku', ex: 'Ini kesempatan baik untuk belajar.', exFr: 'C\'est une bonne opportunité pour apprendre.', exId: 'Formal.' },
+          { unit: 2, word: 'Lingkungan / Polusi', ipa: '/liŋˈkuŋan / poˈlusi/', fr: 'Environnement / Pollution', id: 'Ekologi', reg: 'Formel/Baku', ex: 'Kita harus menjaga lingkungan dari polusi.', exFr: 'Nous devons protéger l\'environnement de la pollution.', exId: 'Ekologi.' },
+          { unit: 2, word: 'Soalnya / Makanya', ipa: '/soˈalɲa / maˈkaɲa/', fr: 'Parce que / C\'est pourquoi (oral)', id: 'Konektor lisan', reg: 'Familier/Santai', ex: 'Macet banget, makanya aku telat.', exFr: 'Gros bouchons, c\'est pourquoi je suis en retard.', exId: 'Akrab.' }
+        ],
+        grammar: [
+          {
+            unit: 1,
+            title: { fr: 'Suffixes « -kan » vs « -i », « ter- » & Passif I (di-)', id: 'Sufiks -kan vs -i, ter- & Pasif Tipe I (di-)' },
+            exp: {
+              fr: '<strong>-kan</strong> est causatif/bénéfactif ; <strong>-i</strong> est locatif/itératif ; <strong>ter-</strong> marque l\'involontaire ou le superlatif.',
+              id: '<strong>-kan</strong> kausatif/benefaktif; <strong>-i</strong> lokatif/iteratif; <strong>ter-</strong> ketidaksengajaan/superlatif.'
+            },
+            examples: [
+              { id: 'Tolong ambilkan saya gelas.', fr: 'Passez-moi le verre s\'il vous plaît.', reg: 'Courant/Netral' },
+              { id: 'Laporan ini ditulis oleh Rina.', fr: 'Ce rapport est écrit par Rina.', reg: 'Formel/Baku' }
+            ]
+          }
+        ],
+        dialogue: {
+          unit: 1,
+          title: { fr: 'BIPA 3 — Réunion de projet', id: 'BIPA 3 — Rapat Proyek' },
+          lines: [
+            { sp: 'Rina', id: 'Laporan sudah dikirimkan ke direktur?', fr: 'Le rapport a-t-il été envoyé au directeur ?' },
+            { sp: 'Hendra', id: 'Belum, masih ada data yang perlu diperbaiki.', fr: 'Pas encore, des données sont à corriger.' }
+          ]
+        },
+        quiz: [
+          { q: { fr: 'Préfixe d\'action involontaire ?', id: 'Prefiks ketidaksengajaan?' }, opts: ['meN-', 'ber-', 'ter-', 'di-'], ans: 2 },
+          { q: { fr: 'Quel suffixe a un sens bénéfactive ?', id: 'Sufiks bermakna benefaktif?' }, opts: ['-i', '-kan', '-an', '-nya'], ans: 1 },
+          { q: { fr: 'Passif Type I (3e personne) ?', id: 'Bentuk Pasif Tipe I?' }, opts: ['saya tulis', 'ditulis oleh', 'menulis', 'tertulis'], ans: 1 }
+        ]
+      },
+      B2: {
+        code: 'B2', bipa: 'BIPA 4', source: 'Sahabatku Indonesia BIPA 4 (Kemendikbud 2019)',
+        title: { fr: 'BIPA 4 (B2) — Argumentation, Passif II & Particules', id: 'BIPA 4 (B2) — Argumentasi, Pasif II & Partikel' },
+        units: [
+          { num: 1, label: { fr: 'U1 Argumentation', id: 'U1 Argumentasi' } },
+          { num: 2, label: { fr: 'U2 Oral & Particules', id: 'U2 Lisan & Partikel' } }
+        ],
+        vocab: [
+          { unit: 1, word: 'Keberlanjutan / Kebijakan / Dampak', ipa: '/kəbərlanˈdʒutan / kəbiˈdʒakan / ˈdampak/', fr: 'Durabilité / Politique / Impact', id: 'Wacana publik', reg: 'Formel/Baku', ex: 'Dampak kebijakan ini sangat positif.', exFr: 'L\'impact de cette politique est très positif.', exId: 'Berita.' },
+          { unit: 2, word: 'Nggak apa-apa / Banget / Baper', ipa: '/ŋɡaʔ ˈapa ˈapa / ˈbaŋət / ˈbapər/', fr: 'Pas grave / Très / Trop sensible (argot)', id: 'Bahasa lisan alami', reg: 'Familier/Santai', ex: 'Nggak apa-apa, jangan baper ya!', exFr: 'C\'est pas grave, ne le prends pas trop à cœur !', exId: 'Santai.' }
+        ],
+        grammar: [
+          {
+            unit: 1,
+            title: { fr: 'Passif Type II (Pronom + verbe nu) & Particules (sih, kok, dong, deh, loh)', id: 'Pasif Tipe II & Partikel Wacana (sih, kok, dong, deh, loh)' },
+            exp: {
+              fr: '1re/2e personne : <strong>pronom + verbe sans meN-</strong>. Particules orales : <strong>kok</strong> (surprise), <strong>dong</strong> (exhortation), <strong>deh</strong> (décision), <strong>sih</strong> (nuance), <strong>loh</strong> (étonnement).',
+              id: 'Orang 1/2 memakai <strong>pronomina + verba dasar</strong> tanpa meN-. Partikel wacana memperkaya nuansa lisan.'
+            },
+            examples: [
+              { id: 'Buku itu sudah saya baca.', fr: 'J\'ai déjà lu ce livre.', reg: 'Courant/Netral' },
+              { id: 'Kok kamu belum pulang?', fr: 'Tiens, tu n\'es pas encore rentré ?', reg: 'Familier/Santai' }
+            ]
+          }
+        ],
+        dialogue: {
+          unit: 1,
+          title: { fr: 'BIPA 4 — Transition écologique', id: 'BIPA 4 — Transisi Ekologis' },
+          lines: [{ sp: 'Texte', id: 'Perubahan iklim menuntut sinergi antara pemerintah dan masyarakat.', fr: 'Le changement climatique exige une synergie État-société.' }]
+        },
+        quiz: [
+          { q: { fr: 'Passif Type II naturel ?', id: 'Contoh Pasif Tipe II alami?' }, opts: ['Buku ini saya membaca', 'Buku ini saya baca', 'Buku ini dibaca saya', 'Saya buku baca'], ans: 1 },
+          { q: { fr: 'Particule exprimant la surprise ?', id: 'Partikel penanda rasa heran?' }, opts: ['dong', 'kok', 'deh', 'ya'], ans: 1 },
+          { q: { fr: 'Que signifie « banget » à l\'oral ?', id: 'Arti "banget" di ragam lisan?' }, opts: ['un peu', 'très / vraiment', 'jamais', 'déjà'], ans: 1 }
+        ]
+      },
+      C1: {
+        code: 'C1', bipa: 'BIPA 5', source: 'Sahabatku Indonesia BIPA 5 (Kemendikbud 2019)',
+        title: { fr: 'BIPA 5 (C1) — Académique, Nominalisation & Idiomes', id: 'BIPA 5 (C1) — Akademik, Nominalisasi & Idiom' },
+        units: [
+          { num: 1, label: { fr: 'U1 Académique', id: 'U1 Akademik' } },
+          { num: 2, label: { fr: 'U2 Idiomes', id: 'U2 Peribahasa' } }
+        ],
+        vocab: [
+          { unit: 2, word: 'Banting tulang', ipa: '/ˈbantiŋ ˈtulaŋ/', fr: 'Travailler dur', id: 'Bekerja keras', reg: 'Courant/Netral', ex: 'Ia banting tulang demi keluarga.', exFr: 'Il travaille dur pour sa famille.', exId: 'Idiom.' },
+          { unit: 2, word: 'Buah tangan', ipa: '/ˈbuah ˈtaŋan/', fr: 'Souvenir de voyage', id: 'Oleh-oleh', reg: 'Formel/Baku', ex: 'Membawa buah tangan dari Bali.', exFr: 'Apporter des souvenirs de Bali.', exId: 'Idiom.' },
+          { unit: 2, word: 'Naik daun / Besar kepala / Panjang tangan', ipa: '/naˈiʔ ˈdaun/', fr: 'Avoir du succès / Être arrogant / Être voleur', id: 'Ungkapan idiomatis', reg: 'Courant/Netral', ex: 'Penyanyi itu sedang naik daun.', exFr: 'Ce chanteur a le vent en poupe.', exId: 'Idiom.' }
+        ],
+        grammar: [
+          {
+            unit: 1,
+            title: { fr: 'Circonfixes memper-...-kan / memper-...-i & Nominalisation', id: 'Konfiks memper-...-kan / memper-...-i & Nominalisasi' },
+            exp: { fr: 'Nominalisation avec <strong>peN-...-an</strong> (processus) et <strong>ke-...-an</strong> (état/abstraction).', id: 'Nominalisasi <strong>peN-...-an</strong> dan <strong>ke-...-an</strong> lazim di ragam akademik.' },
+            examples: [{ id: 'Pemerintah mempertimbangkan usulan tersebut.', fr: 'Le gouvernement examine ladite proposition.', reg: 'Formel/Baku' }]
+          }
+        ],
+        dialogue: {
+          unit: 1,
+          title: { fr: 'BIPA 5 — Éditorial', id: 'BIPA 5 — Tajuk Rencana' },
+          lines: [{ sp: 'Éditorial', id: 'Sinergi antara pendidikan formal dan literasi digital menjadi kian krusial.', fr: 'La synergie éducation-numérique devient cruciale.' }]
+        },
+        quiz: [
+          { q: { fr: 'Sens de « buah tangan » ?', id: 'Makna "buah tangan"?' }, opts: ['Travailler dur', 'Souvenir', 'Malentendu', 'Accord'], ans: 1 },
+          { q: { fr: 'Sens de « besar kepala » ?', id: 'Makna "besar kepala"?' }, opts: ['Arrogant', 'Généreux', 'Courageux', 'Fatigué'], ans: 0 },
+          { q: { fr: 'Konfiks juridique/académique ?', id: 'Konfiks ragam akademik/hukum?' }, opts: ['ber-...-an', 'memper-...-kan', 'ter-', 'se-'], ans: 1 }
+        ]
+      },
+      C2: {
+        code: 'C2', bipa: 'BIPA 6', source: 'Sahabatku Indonesia BIPA 6 (Kemendikbud 2019)',
+        title: { fr: 'BIPA 6 (C2) — Stylistique, Littérature & Malais Classique', id: 'BIPA 6 (C2) — Stilistika, Sastra & Melayu Klasik' },
+        units: [
+          { num: 1, label: { fr: 'U1 Rhétorique', id: 'U1 Retorika' } },
+          { num: 2, label: { fr: 'U2 Malais Classique', id: 'U2 Melayu Klasik' } }
+        ],
+        vocab: [
+          { unit: 1, word: 'Kendati demikian', ipa: '/kənˈdati dəmiˈkian/', fr: 'Néanmoins', id: 'Meskipun begitu', reg: 'Formel/Baku', ex: 'Kendati demikian, upaya itu patut diapresiasi.', exFr: 'Néanmoins, cet effort mérite d\'être salué.', exId: 'Konektor formal.' },
+          { unit: 1, word: 'Musyawarah', ipa: '/muʃaˈwarah/', fr: 'Délibération consensuelle', id: 'Perundingan mufakat', reg: 'Formel/Baku', ex: 'Musyawarah untuk mufakat.', exFr: 'Délibération vers le consensus.', exId: 'Istilah budaya.' },
+          { unit: 2, word: 'Alkisah / Syahdan / Hatta / Maka / Adapun', ipa: '/alˈkisah/', fr: 'Il était une fois / Or / Quant à (classique)', id: 'Penanda wacana Melayu klasik', reg: 'Formel/Baku', ex: 'Adapun faktor utamanya ialah ketimpangan akses.', exFr: 'Quant au facteur principal, c\'est l\'inégalité d\'accès.', exId: 'Sastra klasik.' }
+        ],
+        grammar: [
+          {
+            unit: 2,
+            title: { fr: 'Marqueurs classiques & comparaison littéraire vs oral', id: 'Penanda Klasik & Perbandingan Ragam Sastra vs Lisan' },
+            exp: { fr: 'Traces du malais littéraire et historiographique opposées à l\'indonésien contemporain.', id: 'Jejak gaya sastra Melayu klasik dibandingkan bahasa lisan kontemporer.' },
+            examples: [{ id: 'Alkisah, pada zaman dahulu kala...', fr: 'Il était une fois, dans les temps anciens...', reg: 'Formel/Baku' }]
+          }
+        ],
+        dialogue: {
+          unit: 1,
+          title: { fr: 'BIPA 6 — Essai ethnographique', id: 'BIPA 6 — Esai Etnografi' },
+          lines: [{ sp: 'Essai', id: 'Pelestarian bahasa daerah berkaitan erat dengan keberlanjutan identitas kultural.', fr: 'Préserver les langues régionales soutient l\'identité culturelle.' }]
+        },
+        quiz: [
+          { q: { fr: 'Rôle de « adapun » ?', id: 'Fungsi "adapun"?' }, opts: ['Surprise', 'Introduire un thème', 'Question', 'Négation'], ans: 1 },
+          { q: { fr: 'Sens de « kendati demikian » ?', id: 'Makna "kendati demikian"?' }, opts: ['Parce que', 'Néanmoins', 'Ensuite', 'Par exemple'], ans: 1 },
+          { q: { fr: 'Que signifie « alkisah » ?', id: 'Arti "alkisah"?' }, opts: ['Il était une fois', 'Cependant', 'Au revoir', 'Merci'], ans: 0 }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       5. STATE & STORAGE MANAGEMENT
+       ========================================================================= */
+    const STORAGE_MULTI = 'arif_indolingua_multi_ai_v2';
+    const STORAGE_PROV = 'arif_indolingua_active_provider_v2';
+    const STORAGE_PROG = 'arif_indolingua_progress_v2';
+    const STORAGE_CHAT = 'arif_indolingua_chat_v2';
+    const STORAGE_EXTRA = 'arif_indolingua_extra_v2';
+    const STORAGE_THEME = 'arif_indolingua_theme_v2';
+
+    function loadAllProviderConfigs() {
+      const base = {};
+      for (const [k, cfg] of Object.entries(PROVIDER_CONFIGS)) {
+        base[k] = { apiKey: '', model: cfg.defaultModel, baseUrl: cfg.defaultBaseUrl };
+      }
+      const saved = safeJSONParse(safeGetStorage(STORAGE_MULTI, ''), null);
+      if (saved && typeof saved === 'object') {
+        for (const k of Object.keys(base)) {
+          if (saved[k] && typeof saved[k] === 'object') {
+            base[k] = {
+              apiKey: String(saved[k].apiKey || '').trim(),
+              model: String(saved[k].model || base[k].model).trim(),
+              baseUrl: String(saved[k].baseUrl ?? base[k].baseUrl).trim()
+            };
+          }
+        }
+      }
+      return base;
+    }
+
+    let uiLang = 'fr';
+    let activeTab = 'vocab';
+    let activeLevel = 'A1';
+    let ttsSpeed = 1.0;
+    let isTurboMode = true;
+    let isGenerating = false;
+    let isAddingExtra = false;
+    let showDialogueTr = true;
+    let searchQuery = '';
+    let activeUnitFilter = 'all';
+    let currentAbortController = null;
+
+    let providerConfigs = loadAllProviderConfigs();
+    let completedLevels = safeJSONParse(safeGetStorage(STORAGE_PROG, '[]'), []);
+    let chatHistory = safeJSONParse(safeGetStorage(STORAGE_CHAT, '[]'), []);
+    let aiExtras = safeJSONParse(safeGetStorage(STORAGE_EXTRA, '{}'), {});
+
+    function saveAllProviderConfigs() { safeSetStorage(STORAGE_MULTI, JSON.stringify(providerConfigs)); }
+    function getActiveProvider() { const p = safeGetStorage(STORAGE_PROV, 'gemini'); return PROVIDER_CONFIGS[p] ? p : 'gemini'; }
+    function setActiveProvider(p) { if (PROVIDER_CONFIGS[p]) safeSetStorage(STORAGE_PROV, p); }
+    function getProviderConfig(p = getActiveProvider()) { return providerConfigs[p] || providerConfigs.gemini; }
+    function getActiveApiKey(p = getActiveProvider()) { return (getProviderConfig(p).apiKey || '').trim(); }
+    function getActiveModelName(p = getActiveProvider()) { return (getProviderConfig(p).model || PROVIDER_CONFIGS[p].defaultModel).trim(); }
+
+    function updateApiKeyDot() {
+      const dot = document.getElementById('api-key-dot');
+      if (dot) dot.classList.toggle('ready', Boolean(getActiveApiKey()));
+    }
+    function syncHeaderSubtitle() {
+      const p = getActiveProvider();
+      const sub = document.getElementById('header-provider-subtitle');
+      if (sub) sub.textContent = `${PROVIDER_CONFIGS[p].label} • ${getActiveModelName(p)}`;
+      updateApiKeyDot();
+    }
+
+    function getLevelExtras(lvl) {
+      if (!aiExtras[lvl]) aiExtras[lvl] = { vocab: [], grammar: [], dialogues: [], quiz: [] };
+      return aiExtras[lvl];
+    }
+    function saveExtras() { safeSetStorage(STORAGE_EXTRA, JSON.stringify(aiExtras)); }
+    function resetLevelExtras(kind) {
+      const ex = getLevelExtras(activeLevel);
+      ex[kind] = [];
+      saveExtras();
+      renderActiveView();
+      showToast(I18N[uiLang].resetDone);
+    }
+
+    /* =========================================================================
+       6. UI LANGUAGE, THEME, TURBO & AUDIO HELPERS
+       ========================================================================= */
+    function setUILang(lang) {
+      uiLang = lang === 'id' ? 'id' : 'fr';
+      document.documentElement.lang = uiLang;
+      document.getElementById('lang-btn-fr')?.classList.toggle('active', uiLang === 'fr');
+      document.getElementById('lang-btn-id')?.classList.toggle('active', uiLang === 'id');
+      applyI18N();
+      renderActiveView();
+    }
+
+    function applyI18N() {
+      const t = I18N[uiLang];
+      ['vocab','grammar','dialogue','quiz','tutor'].forEach(k => {
+        const el = document.getElementById(`tab-lbl-${k}`);
+        if (el) el.textContent = t.tabs[k];
+      });
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set('modal-title-text', t.modalTitle);
+      set('lbl-provider', t.providerLbl);
+      set('btn-detect-models', t.detectBtn);
+      set('lbl-active-model', t.activeModelLbl);
+      set('lbl-custom-model', t.customModelLbl);
+      set('lbl-turbo-title', t.turboTitle);
+      set('lbl-turbo-desc', t.turboDesc);
+      set('btn-test-conn', t.testBtn);
+      set('btn-clear-cfg', t.clearBtn);
+      set('btn-save-cfg', t.saveBtn);
+      set('btn-clear-chat', t.clearChat);
+      const ta = document.getElementById('prompt-textarea');
+      if (ta) ta.placeholder = t.placeholder;
+      syncTurboUI();
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('light', !isDark);
+      document.getElementById('icon-sun')?.classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon')?.classList.toggle('hidden', isDark);
+    }
+
+    function toggleDarkMode() {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next);
+      safeSetStorage(STORAGE_THEME, next);
+    }
+
+    function toggleTurboMode() {
+      isTurboMode = !isTurboMode;
+      syncTurboUI();
+      showToast(isTurboMode ? I18N[uiLang].turboOn : I18N[uiLang].turboOff);
+    }
+
+    function syncTurboUI() {
+      const t = I18N[uiLang];
+      const badge = document.getElementById('header-speed-badge');
+      if (badge) { badge.textContent = isTurboMode ? '⚡ TURBO' : '🧠 DEEP'; badge.classList.toggle('deep', !isTurboMode); }
+      document.getElementById('btn-turbo-quick')?.classList.toggle('turbo-on', isTurboMode);
+      const ql = document.getElementById('turbo-quick-label');
+      if (ql) ql.textContent = isTurboMode ? t.turboOn : t.turboOff;
+      document.getElementById('modal-turbo-switch')?.classList.toggle('on', isTurboMode);
+    }
+
+    function checkVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      const hasID = voices.some(v => v.lang && v.lang.toLowerCase().startsWith('id'));
+      const warn = document.getElementById('voice-warn');
+      if (!warn) return;
+      if (!hasID) { warn.textContent = I18N[uiLang].voiceWarn; warn.classList.remove('hidden'); }
+      else warn.classList.add('hidden');
+    }
+    if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = checkVoices; setTimeout(checkVoices, 600); }
+
+    function setTtsSpeed(r) { ttsSpeed = r; renderActiveView(); showToast(`Audio: ${r}×`); }
+
+    function speakID(text, btn) {
+      if (!('speechSynthesis' in window)) return showToast('TTS unsupported');
+      window.speechSynthesis.cancel();
+      const clean = String(text ?? '').replace(/<[^>]*>/g, '').replace(/[*_~`#]/g, '').trim();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'id-ID'; u.rate = ttsSpeed;
+      const idV = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('id'));
+      if (idV) u.voice = idV;
+      document.querySelectorAll('.tts-btn.speaking').forEach(b => b.classList.remove('speaking'));
+      if (btn) { btn.classList.add('speaking'); u.onend = () => btn.classList.remove('speaking'); u.onerror = () => btn.classList.remove('speaking'); }
+      window.speechSynthesis.speak(u);
+    }
+
+    function ttsBtn(text) {
+      const enc = encodeURIComponent(String(text ?? '')).replace(/'/g, '%27');
+      return `<button type="button" class="tts-btn" onclick="speakID(decodeURIComponent('${enc}'), this)" aria-label="Play audio">🔊</button>`;
+    }
+    function regBadge(reg) {
+      const r = String(reg || '');
+      if (r.includes('Formel') || r.includes('Baku')) return `<span class="badge badge-baku">Formel / Baku</span>`;
+      if (r.includes('Familier') || r.includes('Santai')) return `<span class="badge badge-santai">Familier / Santai</span>`;
+      return `<span class="badge badge-netral">Courant / Netral</span>`;
+    }
+
+    /* =========================================================================
+       7. NAVIGATION & TAB RENDERERS
+       ========================================================================= */
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById(`tab-btn-${tab}`)?.classList.add('active');
+      document.getElementById('tutor-composer')?.classList.toggle('hidden', tab !== 'tutor');
+      document.getElementById('main-viewport')?.classList.toggle('tutor-active', tab === 'tutor');
+      renderActiveView();
+    }
+    function selectLevel(lvl) { activeLevel = lvl; searchQuery = ''; activeUnitFilter = 'all'; renderActiveView(); }
+    function selectUnitFilter(u) { activeUnitFilter = u; renderActiveView(); }
+    function setSearchQuery(q) { searchQuery = String(q ?? ''); renderActiveView(); }
+    function matchesSearch(text) {
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return true;
+      return String(text ?? '').toLowerCase().includes(q);
+    }
+
+    function askAI(prompt) {
+      if (!getActiveApiKey()) { showToast(I18N[uiLang].needKey); openApiModal(); return; }
+      switchTab('tutor');
+      const ta = document.getElementById('prompt-textarea');
+      if (ta) ta.value = prompt;
+      sendMessage();
+    }
+
+    function renderLevelBarAndToolbar() {
+      const t = I18N[uiLang];
+      const lvls = Object.keys(CURRICULUM).map(l => {
+        const done = completedLevels.includes(l);
+        const bipa = CURRICULUM[l].bipa || l;
+        return `<button type="button" class="level-pill ${l===activeLevel?'active':''}" onclick="selectLevel('${l}')">${bipa} (${l})${done?' <span class="done-dot"></span>':''}</button>`;
+      }).join('');
+      const showSearch = activeTab !== 'tutor';
+      return `
+        <div class="level-bar">${lvls}</div>
+        <div class="sub-toolbar">
+          <div class="speed-group">
+            <span style="font-size:10.5px;color:var(--text-muted);padding:0 6px;font-weight:700;">${t.audioLbl}</span>
+            <button type="button" class="speed-btn ${ttsSpeed===1.0?'active':''}" onclick="setTtsSpeed(1.0)">${t.speedNormal}</button>
+            <button type="button" class="speed-btn ${ttsSpeed===0.75?'active':''}" onclick="setTtsSpeed(0.75)">${t.speedSlow}</button>
+          </div>
+          <span style="font-size:11.5px;font-weight:700;color:var(--success);">${t.progress(completedLevels.length)}</span>
+        </div>
+        ${showSearch ? `
+          <div class="search-bar-wrap">
+            <span class="search-bar-icon">🔎</span>
+            <input type="text" class="search-bar-input" value="${escapeHtml(searchQuery)}"
+              placeholder="${escapeHtml(t.searchPlaceholder)}" oninput="setSearchQuery(this.value)" />
+            ${searchQuery ? `<button type="button" class="search-clear-btn" onclick="setSearchQuery('')" aria-label="Clear">×</button>` : ''}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderActiveView() {
+      const c = document.getElementById('content-container');
+      if (!c) return;
+      const data = CURRICULUM[activeLevel] || CURRICULUM.A1;
+      const t = I18N[uiLang];
+      const extra = getLevelExtras(activeLevel);
+
+      if (activeTab === 'vocab') {
+        const list = [...data.vocab, ...extra.vocab].filter(w => {
+          const okUnit = activeUnitFilter === 'all' || String(w.unit || '') === String(activeUnitFilter);
+          return okUnit && matchesSearch(`${w.word} ${w.fr} ${w.id} ${w.ex} ${w.exFr} ${w.exId} ${w.reg} unit ${w.unit || ''}`);
+        });
+        const unitBar = Array.isArray(data.units) && data.units.length ? `
+          <div class="unit-filter-bar">
+            <button type="button" class="unit-pill ${activeUnitFilter==='all'?'active':''}" onclick="selectUnitFilter('all')">${escapeHtml(t.allUnits)}</button>
+            ${data.units.map(u => `<button type="button" class="unit-pill ${String(activeUnitFilter)===String(u.num)?'active':''}" onclick="selectUnitFilter('${u.num}')">${escapeHtml(u.label[uiLang] || u.label.fr)}</button>`).join('')}
+          </div>
+        ` : '';
+        c.innerHTML = renderLevelBarAndToolbar() + `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="section-label">${escapeHtml(data.bipa)} • CECR ${data.code}</div>
+                <div class="card-title">${escapeHtml(data.title[uiLang])}</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(data.source || '')}</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-primary-pill" style="padding:6px 12px;font-size:11px;" onclick="generateMoreExamples('vocab')" ${isAddingExtra?'disabled':''}>
+                  ${isAddingExtra ? '⏳ ' + t.addingMsg : t.addMoreVocab}
+                </button>
+                ${extra.vocab.length ? `<button type="button" class="btn-secondary-pill" style="padding:6px 10px;font-size:11px;" onclick="resetLevelExtras('vocab')">${t.resetAddedBtn} (${extra.vocab.length})</button>` : ''}
+              </div>
+            </div>
+            ${unitBar}
+            ${list.length ? `
+              <div class="vocab-grid">
+                ${list.map(w => `
+                  <div class="vocab-item">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                      <div>
+                        <div class="vocab-word-row">
+                          ${w.color ? `<span class="color-swatch" style="background:${escapeHtml(w.color)};" title="${escapeHtml(w.word)}"></span>` : ''}
+                          <div class="vocab-word">${escapeHtml(w.word)} ${w.aiAdded?'<span class="ai-added-badge">Arif</span>':''}</div>
+                        </div>
+                        <div class="vocab-ipa">${escapeHtml(w.ipa || '')}</div>
+                        <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+                          ${w.unit ? `<span class="unit-chip">U${w.unit}</span>` : ''}
+                          ${regBadge(w.reg)}
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:4px;">
+                        ${ttsBtn(w.word)}
+                      </div>
+                    </div>
+                    <div class="vocab-meaning">${escapeHtml(w[uiLang] || w.fr || w.id || '')}</div>
+                    <div class="vocab-ex">
+                      <div>
+                        <div style="font-weight:700;">${escapeHtml(w.ex || '')}</div>
+                        <div style="color:var(--text-muted);">${escapeHtml(uiLang==='fr'?(w.exFr||w.exId||''):(w.exId||w.exFr||''))}</div>
+                      </div>
+                      <div style="display:flex;gap:4px;">
+                        ${ttsBtn(w.ex || w.word)}
+                      </div>
+                    </div>
+                    <button type="button" class="ai-inline-btn" onclick="askAI(decodeURIComponent('${encodeURIComponent(uiLang==='fr' ? `Donne 3 exemples naturels (formel/courant/familier) avec « ${w.word} »` : `Berikan 3 contoh kalimat alami (baku/netral/santai) dengan kata "${w.word}"`).replace(/'/g,'%27')}'))">
+                      ${t.aiWordExample}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<div style="text-align:center;color:var(--text-muted);padding:18px;font-size:13px;">${escapeHtml(t.noResults)}</div>`}
+          </div>
+        `;
+      } else if (activeTab === 'grammar') {
+        const list = [...data.grammar, ...extra.grammar].filter(g =>
+          matchesSearch(`${g.title.fr} ${g.title.id} ${g.exp.fr} ${g.exp.id} unit ${g.unit || ''}`)
+        );
+        c.innerHTML = renderLevelBarAndToolbar() + `
+          <div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary-pill" style="padding:6px 12px;font-size:11px;" onclick="generateMoreExamples('grammar')" ${isAddingExtra?'disabled':''}>
+              ${isAddingExtra ? '⏳ ' + t.addingMsg : t.addMoreVocab}
+            </button>
+            ${extra.grammar.length ? `<button type="button" class="btn-secondary-pill" style="padding:6px 10px;font-size:11px;" onclick="resetLevelExtras('grammar')">${t.resetAddedBtn} (${extra.grammar.length})</button>` : ''}
+          </div>
+        ` + (list.length ? list.map(g => `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="section-label">${escapeHtml(data.bipa)} (${data.code}) • ${t.tabs.grammar} ${g.unit?`• U${g.unit}`:''} ${g.aiAdded?'<span class="ai-added-badge">Arif</span>':''}</div>
+                <div class="card-title">${escapeHtml(g.title[uiLang] || g.title.fr || g.title.id)}</div>
+              </div>
+              <button type="button" class="ai-inline-btn" onclick="askAI(decodeURIComponent('${encodeURIComponent(uiLang==='fr' ? `Explique en détail cette règle (${data.bipa} / ${data.code}) : ${g.title.fr || g.title.id}` : `Jelaskan lebih dalam kaidah ${data.bipa} (${data.code}) ini: ${g.title.id || g.title.fr}`).replace(/'/g,'%27')}'))">
+                ${t.aiExplainRule}
+              </button>
+            </div>
+            <p class="card-subtitle">${g.exp[uiLang] || g.exp.fr || g.exp.id}</p>
+            ${g.table ? `
+              <table class="ling-table">
+                <thead><tr>${g.table[0].map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                <tbody>${g.table.slice(1).map(row => `<tr>${row.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+              </table>
+            ` : ''}
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${(g.examples || []).map(ex => `
+                <div class="example-row">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <strong style="font-size:13.5px;">${escapeHtml(ex.id)}</strong>
+                      ${regBadge(ex.reg)}
+                    </div>
+                    <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(ex.fr || '')}</div>
+                  </div>
+                  <div style="display:flex;gap:4px;">${ttsBtn(ex.id)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('') : `<div class="card" style="text-align:center;color:var(--text-muted);font-size:13px;">${escapeHtml(t.noResults)}</div>`);
+      } else if (activeTab === 'dialogue') {
+        const list = [data.dialogue, ...extra.dialogues].filter(d =>
+          matchesSearch(`${d.title.fr} ${d.title.id} ${(d.lines||[]).map(l=>`${l.id} ${l.fr}`).join(' ')}`)
+        );
+        c.innerHTML = renderLevelBarAndToolbar() + `
+          <div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-secondary-pill" style="padding:6px 10px;font-size:11px;" onclick="showDialogueTr=!showDialogueTr;renderActiveView();">
+              ${showDialogueTr ? t.hideTr : t.showTr}
+            </button>
+            <button type="button" class="btn-primary-pill" style="padding:6px 12px;font-size:11px;" onclick="generateMoreExamples('dialogue')" ${isAddingExtra?'disabled':''}>
+              ${isAddingExtra ? '⏳ ' + t.addingMsg : t.addMoreVocab}
+            </button>
+            ${extra.dialogues.length ? `<button type="button" class="btn-secondary-pill" style="padding:6px 10px;font-size:11px;" onclick="resetLevelExtras('dialogues')">${t.resetAddedBtn} (${extra.dialogues.length})</button>` : ''}
+          </div>
+        ` + (list.length ? list.map(d => `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="section-label">${escapeHtml(data.bipa)} (${data.code}) • ${t.tabs.dialogue} ${d.aiAdded?'<span class="ai-added-badge">Arif</span>':''}</div>
+                <div class="card-title">${escapeHtml(d.title[uiLang] || d.title.fr || d.title.id)}</div>
+              </div>
+              <button type="button" class="ai-inline-btn" onclick="askAI(decodeURIComponent('${encodeURIComponent(uiLang==='fr' ? `Analyse les nuances de ce dialogue : ${(d.lines||[]).map(l=>l.id).join(' / ')}` : `Analisis nuansa & register dialog ini: ${(d.lines||[]).map(l=>l.id).join(' / ')}`).replace(/'/g,'%27')}'))">
+                ${t.aiAnalyzeDialogue}
+              </button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${(d.lines || []).map(l => `
+                <div class="example-row">
+                  <div>
+                    <div style="font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;">${escapeHtml(l.sp)}</div>
+                    <div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(l.id)}</div>
+                    ${showDialogueTr ? `<div style="font-size:12px;color:var(--text-secondary);font-style:italic;margin-top:2px;">${escapeHtml(l.fr || '')}</div>` : ''}
+                  </div>
+                  <div style="display:flex;gap:4px;">${ttsBtn(l.id)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('') : `<div class="card" style="text-align:center;color:var(--text-muted);font-size:13px;">${escapeHtml(t.noResults)}</div>`);
+      } else if (activeTab === 'quiz') {
+        const list = [...data.quiz, ...extra.quiz];
+        window._quizDone = new Set();
+        c.innerHTML = renderLevelBarAndToolbar() + `
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">${t.quizTitle(`${data.bipa} (${data.code})`)}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-primary-pill" style="padding:6px 12px;font-size:11px;" onclick="generateMoreExamples('quiz')" ${isAddingExtra?'disabled':''}>
+                  ${isAddingExtra ? '⏳ ' + t.addingMsg : t.addMoreQuiz}
+                </button>
+                ${extra.quiz.length ? `<button type="button" class="btn-secondary-pill" style="padding:6px 10px;font-size:11px;" onclick="resetLevelExtras('quiz')">${t.resetAddedBtn} (${extra.quiz.length})</button>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              ${list.map((q, qi) => `
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="font-size:13.5px;font-weight:700;">${qi + 1}. ${escapeHtml(q.q[uiLang] || q.q.fr || q.q.id)} ${q.aiAdded?'<span class="ai-added-badge">Arif</span>':''}</div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;">
+                    ${q.opts.map((opt, oi) => `<button type="button" class="quiz-option" id="q${qi}_o${oi}" onclick="answerQuiz(${qi},${oi},${q.ans})">${escapeHtml(opt)}</button>`).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeTab === 'tutor') {
+        renderTutorStream();
+      }
+    }
+
+    function answerQuiz(qi, oi, ans) {
+      const list = [...CURRICULUM[activeLevel].quiz, ...getLevelExtras(activeLevel).quiz];
+      if (!list[qi]) return;
+      list[qi].opts.forEach((_, i) => document.getElementById(`q${qi}_o${i}`)?.classList.remove('correct', 'wrong'));
+      const btn = document.getElementById(`q${qi}_o${oi}`);
+      if (!btn) return;
+      if (oi === ans) {
+        btn.classList.add('correct');
+        if (!window._quizDone) window._quizDone = new Set();
+        window._quizDone.add(qi);
+        if (window._quizDone.size === list.length && !completedLevels.includes(activeLevel)) {
+          completedLevels.push(activeLevel);
+          safeSetStorage(STORAGE_PROG, JSON.stringify(completedLevels));
+          showToast(`🎉 ${CURRICULUM[activeLevel].bipa} (${activeLevel}) ✓`);
+        }
+      } else {
+        btn.classList.add('wrong');
+      }
+    }
+
+    /* =========================================================================
+       8. API SETTINGS MODAL & AUTO-DETECT
+       ========================================================================= */
+    function renderGeminiPresetsGrid(selected) {
+      const grid = document.getElementById('gemini-quick-grid');
+      if (!grid) return;
+      grid.innerHTML = GEMINI_PRESETS.map(p => `
+        <button type="button" class="model-preset-btn ${p.value===selected?'selected':''}" onclick="selectGeminiPreset('${p.value}')">
+          <span class="model-preset-name">${escapeHtml(p.short)}</span>
+          <span class="model-preset-tag">${escapeHtml(p.tag)}</span>
+        </button>
+      `).join('');
+    }
+    function selectGeminiPreset(id) {
+      const cm = document.getElementById('custom-model-input');
+      if (cm) cm.value = '';
+      getProviderConfig('gemini').model = id;
+      saveAllProviderConfigs(); syncModalUI('gemini'); syncHeaderSubtitle();
+    }
+    function applyBaseUrlPreset(url) {
+      const inp = document.getElementById('custom-base-url-input');
+      if (inp) inp.value = url;
+      getProviderConfig('custom').baseUrl = url;
+      saveAllProviderConfigs();
+    }
+    function syncModalUI(target = getActiveProvider()) {
+      const meta = PROVIDER_CONFIGS[target], cfg = getProviderConfig(target);
+      document.getElementById('provider-select-input').value = target;
+      document.getElementById('custom-base-url-group').classList.toggle('hidden', target !== 'custom');
+      document.getElementById('custom-base-url-input').value = cfg.baseUrl || meta.defaultBaseUrl;
+      document.getElementById('custom-api-key-input').value = cfg.apiKey || '';
+      document.getElementById('custom-api-key-input').placeholder = meta.keyPlaceholder;
+      document.getElementById('gemini-presets-wrapper').classList.toggle('hidden', target !== 'gemini');
+      if (target === 'gemini') renderGeminiPresetsGrid(cfg.model);
+      const sel = document.getElementById('model-select-input');
+      sel.innerHTML = meta.models.map(m => `<option value="${escapeHtml(m.value)}">${escapeHtml(m.label)}</option>`).join('');
+      if (!meta.models.some(m => m.value === cfg.model)) {
+        const opt = document.createElement('option'); opt.value = cfg.model; opt.textContent = cfg.model; sel.appendChild(opt);
+      }
+      sel.value = cfg.model;
+      document.getElementById('cached-model-status').textContent = `${meta.label} • ${cfg.model}`;
+    }
+    function onProviderChange(p) { setActiveProvider(p); syncModalUI(p); syncHeaderSubtitle(); }
+    function onModelSelectChange(v) { const p = document.getElementById('provider-select-input').value; getProviderConfig(p).model = v; saveAllProviderConfigs(); syncHeaderSubtitle(); }
+    function onCustomModelInput(v) { if (v.trim()) { const p = document.getElementById('provider-select-input').value; getProviderConfig(p).model = v.trim(); } }
+    function openApiModal() { syncModalUI(getActiveProvider()); document.getElementById('api-modal').classList.add('open'); }
+    function closeApiModal() { document.getElementById('api-modal').classList.remove('open'); }
+
+    function saveProviderConfig() {
+      const p = document.getElementById('provider-select-input').value;
+      const cfg = getProviderConfig(p);
+      cfg.apiKey = document.getElementById('custom-api-key-input').value.trim();
+      const customM = document.getElementById('custom-model-input').value.trim();
+      cfg.model = customM || document.getElementById('model-select-input').value;
+      if (p === 'custom') cfg.baseUrl = document.getElementById('custom-base-url-input').value.trim().replace(/\/+$/, '');
+      setActiveProvider(p); saveAllProviderConfigs(); syncHeaderSubtitle(); closeApiModal();
+      showToast('API Saved ✓');
+    }
+    function clearCurrentProviderConfig() {
+      const p = document.getElementById('provider-select-input').value;
+      providerConfigs[p] = { apiKey: '', model: PROVIDER_CONFIGS[p].defaultModel, baseUrl: PROVIDER_CONFIGS[p].defaultBaseUrl };
+      saveAllProviderConfigs(); syncModalUI(p); syncHeaderSubtitle(); showToast('Cleared');
+    }
+
+    async function autoDetectGeminiModels() {
+      const key = document.getElementById('custom-api-key-input').value.trim();
+      const st = document.getElementById('cached-model-status');
+      if (!key) return showToast('Enter Gemini API Key first');
+      st.textContent = 'Scanning Gemini models...';
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw Object.assign(new Error(data?.error?.message || `HTTP ${res.status}`), { status: res.status });
+        const list = (data.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent') && m.name.includes('gemini'))
+          .map(m => m.name.replace(/^models\//, ''));
+        if (!list.length) throw new Error('No text models found.');
+        list.forEach(id => {
+          if (!PROVIDER_CONFIGS.gemini.models.some(m => m.value === id)) {
+            PROVIDER_CONFIGS.gemini.models.push({ value: id, label: id });
+          }
+        });
+        const best = list.find(m => m.includes('flash-lite')) || list[0];
+        getProviderConfig('gemini').apiKey = key;
+        getProviderConfig('gemini').model = best;
+        saveAllProviderConfigs(); syncModalUI('gemini'); syncHeaderSubtitle();
+        st.textContent = `✓ ${list.length} models found. Selected: ${best}`;
+      } catch (e) {
+        st.textContent = `✗ ${explainApiError(e, e.status)}`;
+      }
+    }
+
+    async function callGeminiWithFallback(url, bodyObj, signal) {
+      let res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bodyObj), signal });
+      if (res.status === 400 && bodyObj.generationConfig && bodyObj.generationConfig.thinkingConfig) {
+        const cleanBody = JSON.parse(JSON.stringify(bodyObj));
+        delete cleanBody.generationConfig.thinkingConfig;
+        if (Object.keys(cleanBody.generationConfig).length === 0) delete cleanBody.generationConfig;
+        res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cleanBody), signal });
+      }
+      return res;
+    }
+
+    async function testApiConnection() {
+      const p = document.getElementById('provider-select-input').value;
+      const key = document.getElementById('custom-api-key-input').value.trim();
+      const model = document.getElementById('custom-model-input').value.trim() || document.getElementById('model-select-input').value;
+      const baseUrl = document.getElementById('custom-base-url-input').value.trim().replace(/\/+$/, '');
+      const st = document.getElementById('cached-model-status');
+      if (!key) return showToast('Enter API Key first');
+      const t0 = performance.now();
+      st.textContent = 'Testing...';
+      try {
+        if (p === 'gemini') {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+          const r = await callGeminiWithFallback(url, {
+            contents: [{ role: 'user', parts: [{ text: 'OK' }] }],
+            ...(isTurboMode ? { generationConfig: { thinkingConfig: { thinkingBudget: 0 } } } : {})
+          });
+          if (!r.ok) { const d = await r.json().catch(()=>({})); throw Object.assign(new Error(d?.error?.message || `HTTP ${r.status}`), { status: r.status }); }
+        } else if (p === 'anthropic') {
+          const r = await fetch(`${baseUrl || PROVIDER_CONFIGS.anthropic.defaultBaseUrl}/messages`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+            body: JSON.stringify({ model, max_tokens: 16, messages: [{ role: 'user', content: 'OK' }] })
+          });
+          if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { status: r.status });
+        } else {
+          const r = await fetch(`${baseUrl || PROVIDER_CONFIGS[p].defaultBaseUrl}/chat/completions`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+            body: JSON.stringify({ model, max_tokens: 16, messages: [{ role: 'user', content: 'OK' }] })
+          });
+          if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { status: r.status });
+        }
+        const dt = ((performance.now() - t0) / 1000).toFixed(2);
+        st.textContent = `✓ Connected (${dt}s) • ${model}`;
+        showToast(`Valid (${dt}s)`);
+      } catch (e) {
+        st.textContent = `✗ ${explainApiError(e, e.status)}`;
+      }
+    }
+
+    /* =========================================================================
+       9. AI CONTENT EXPANSION (+ Tambah Contoh / Soal)
+       ========================================================================= */
+    async function callProviderOnce(promptText) {
+      const p = getActiveProvider(), key = getActiveApiKey(p), model = getActiveModelName(p);
+      if (!key) throw new Error(I18N[uiLang].needKey);
+      if (p === 'gemini') {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const body = {
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          generationConfig: { responseMimeType: 'application/json', ...(isTurboMode ? { thinkingConfig: { thinkingBudget: 0 } } : {}) }
+        };
+        const res = await callGeminiWithFallback(url, body);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw Object.assign(new Error(data?.error?.message || `HTTP ${res.status}`), { status: res.status });
+        return (data?.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('');
+      }
+      if (p === 'anthropic') {
+        const base = (getProviderConfig(p).baseUrl || PROVIDER_CONFIGS.anthropic.defaultBaseUrl).replace(/\/+$/, '');
+        const res = await fetch(`${base}/messages`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+          body: JSON.stringify({ model, max_tokens: 2048, messages: [{ role: 'user', content: promptText }] })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw Object.assign(new Error(data?.error?.message || `HTTP ${res.status}`), { status: res.status });
+        return data?.content?.[0]?.text || '';
+      }
+      const base = (getProviderConfig(p).baseUrl || PROVIDER_CONFIGS[p].defaultBaseUrl).replace(/\/+$/, '');
+      const res = await fetch(`${base}/chat/completions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+        body: JSON.stringify({ model, messages: [{ role: 'user', content: promptText }] })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw Object.assign(new Error(data?.error?.message || `HTTP ${res.status}`), { status: res.status });
+      return data?.choices?.[0]?.message?.content || '';
+    }
+
+    function extractJSONArray(raw) {
+      const cleaned = String(raw ?? '').replace(/```json/gi, '').replace(/```/g, '').trim();
+      const s = cleaned.indexOf('['), e = cleaned.lastIndexOf(']');
+      return JSON.parse(s !== -1 && e !== -1 ? cleaned.slice(s, e + 1) : cleaned);
+    }
+
+    async function generateMoreExamples(kind) {
+      if (!getActiveApiKey()) { showToast(I18N[uiLang].needKey); openApiModal(); return; }
+      if (isAddingExtra) return;
+      isAddingExtra = true; renderActiveView();
+      const lvl = activeLevel;
+      const bipa = CURRICULUM[lvl]?.bipa || lvl;
+      const prompts = {
+        vocab: `You are creating Indonesian vocabulary items FOR FRENCH-SPEAKING LEARNERS (BIPA ${bipa} / CEFR ${lvl}, Sahabatku Indonesia). NEVER teach French to Indonesians. Return ONLY a valid JSON array of 4 new Indonesian vocabulary items: [{"unit":1,"word":"","ipa":"","reg":"Formel/Baku | Courant/Netral | Familier/Santai","fr":"","id":"","ex":"","exFr":"","exId":""}]`,
+        grammar: `You are creating Indonesian grammar mini-rules FOR FRENCH-SPEAKING LEARNERS (BIPA ${bipa} / CEFR ${lvl}, Sahabatku Indonesia). NEVER teach French to Indonesians. Return ONLY a valid JSON array of 2 new Indonesian grammar mini-rules: [{"unit":1,"title":{"fr":"","id":""},"exp":{"fr":"","id":""},"examples":[{"id":"","fr":"","reg":"Courant/Netral"}]}]`,
+        dialogue: `You are creating an Indonesian mini-dialogue FOR FRENCH-SPEAKING LEARNERS (BIPA ${bipa} / CEFR ${lvl}, Sahabatku Indonesia). NEVER teach French to Indonesians. Return ONLY a valid JSON array with 1 Indonesian mini-dialogue: [{"title":{"fr":"","id":""},"lines":[{"sp":"A","id":"","fr":""},{"sp":"B","id":"","fr":""}]}]`,
+        quiz: `You are creating an Indonesian language quiz FOR FRENCH-SPEAKING LEARNERS (BIPA level ${lvl} / Sahabatku Indonesia). NEVER create questions that teach French to Indonesians. Every question MUST test Indonesian vocabulary, grammar, affixes, pronouns (saya/aku/kamu/kita/kami), registers (baku/netral/santai), or natural Indonesian usage. The answer options (opts) MUST be in Indonesian (4 short distinct Indonesian words/phrases). The question text 'q.fr' must be written in French explaining what Indonesian expression/rule to pick; 'q.id' is the Indonesian prompt describing the same test item. Return ONLY a valid JSON array of 3 items: [{"q":{"fr":"","id":""},"opts":["","","",""],"ans":0}]`
+      };
+      try {
+        const raw = await callProviderOnce(prompts[kind]);
+        const items = extractJSONArray(raw);
+        if (!Array.isArray(items) || !items.length) throw new Error('Invalid JSON response');
+        const ex = getLevelExtras(lvl);
+        const tagged = items.map(it => ({ ...it, aiAdded: true }));
+        if (kind === 'vocab') ex.vocab.push(...tagged);
+        else if (kind === 'grammar') ex.grammar.push(...tagged);
+        else if (kind === 'dialogue') ex.dialogues.push(...tagged);
+        else if (kind === 'quiz') ex.quiz.push(...tagged);
+        saveExtras();
+        showToast(I18N[uiLang].addedSuccess(tagged.length));
+      } catch (e) {
+        showToast(explainApiError(e, e.status));
+      } finally {
+        isAddingExtra = false; renderActiveView();
+      }
+    }
+
+    /* =========================================================================
+       10. SSE STREAMING TUTOR CHAT (TANYA ARIF / DEMANDER À ARIF)
+       ========================================================================= */
+    function getTutorSystemPrompt() {
+      return uiLang === 'fr'
+        ? 'Tu es Arif, un tuteur linguistique amical et expert en BIPA 1–6 (bahasa Indonesia) pour francophones. Réponds en français, distingue toujours [Formel/Baku], [Courant/Netral], [Familier/Santai].'
+        : 'Anda adalah Arif, tutor linguistik BIPA 1–6 bahasa Indonesia yang ramah khusus penutur bahasa Prancis. Jawab dalam bahasa Indonesia, selalu bedakan ragam [Formel/Baku], [Courant/Netral], [Familier/Santai].';
+    }
+    function renderFormatted(raw) {
+      return escapeHtml(raw).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>');
+    }
+    function renderTutorStream() {
+      const c = document.getElementById('content-container');
+      const t = I18N[uiLang];
+      const qp = t.quickPrompts.map(p => `<button type="button" class="quick-chip" onclick="askAI(decodeURIComponent('${encodeURIComponent(p).replace(/'/g,'%27')}'))">${escapeHtml(p)}</button>`).join('');
+      const msgs = chatHistory.map((m) => {
+        if (m.role === 'user') return `<div class="msg-row-user"><div class="bubble-user">${escapeHtml(m.text)}</div></div>`;
+        const enc = encodeURIComponent(m.text || '').replace(/'/g, '%27');
+        return `
+          <div class="msg-row-model">
+            <div class="bubble-model">
+              <div class="model-header">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="model-chip">${escapeHtml(m.model || getActiveModelName())}</span>
+                  ${m.ttft ? `<span class="latency-chip">⚡ ${escapeHtml(m.ttft)}s</span>` : ''}
+                </div>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="copy-btn" onclick="copyText(decodeURIComponent('${enc}'))" aria-label="Copy">📋</button>
+                  ${ttsBtn(m.text)}
+                </div>
+              </div>
+              <div class="prose-body">${renderFormatted(m.text)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      c.innerHTML = `<div class="quick-prompts">${qp}</div>${msgs || `<div class="card"><div class="card-subtitle">${uiLang==='fr'?'Posez une question à Arif ou cliquez sur un raccourci.':'Tanya Arif atau klik pintasan di atas.'}</div></div>`}`;
+      const vp = document.getElementById('main-viewport');
+      requestAnimationFrame(() => { if (vp) vp.scrollTop = vp.scrollHeight; });
+    }
+    function clearTutorChat() { chatHistory = []; safeSetStorage(STORAGE_CHAT, '[]'); renderTutorStream(); }
+    function autoResizeTextarea(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 105) + 'px'; }
+    function handleComposerKeydown(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!isGenerating) sendMessage(); } }
+    function handleSendOrStop() { if (isGenerating && currentAbortController) currentAbortController.abort(); else sendMessage(); }
+
+    async function readSSE(response, extract, onChunk) {
+      const reader = response.body.getReader(), dec = new TextDecoder();
+      let buf = '', acc = '';
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        const lines = buf.split('\n'); buf = lines.pop() || '';
+        for (const l of lines) {
+          if (!l.trim().startsWith('data:')) continue;
+          const js = l.trim().slice(5).trim();
+          if (!js || js === '[DONE]') continue;
+          try { const chunk = extract(JSON.parse(js)); if (chunk) { acc += chunk; onChunk(acc); } } catch (_) {}
+        }
+      }
+      return acc;
+    }
+
+    async function sendMessage() {
+      const ta = document.getElementById('prompt-textarea');
+      const text = (ta?.value || '').trim();
+      if (!text) return;
+      const p = getActiveProvider(), key = getActiveApiKey(p);
+      if (!key) { showToast(I18N[uiLang].needKey); openApiModal(); return; }
+
+      ta.value = ''; ta.style.height = 'auto';
+      chatHistory.push({ role: 'user', text });
+      renderTutorStream();
+
+      isGenerating = true;
+      document.getElementById('btn-send')?.classList.add('stop');
+      document.getElementById('icon-send')?.classList.add('hidden');
+      document.getElementById('icon-stop')?.classList.remove('hidden');
+
+      const c = document.getElementById('content-container');
+      const model = getActiveModelName(p);
+      const row = document.createElement('div');
+      row.className = 'msg-row-model';
+      row.innerHTML = `<div class="bubble-model"><div class="model-header"><span class="model-chip">${escapeHtml(model)}</span><span id="live-ttft" class="latency-chip">...</span></div><div id="live-prose" class="prose-body"><span class="stream-cursor">▌</span></div></div>`;
+      c.appendChild(row);
+      const vp = document.getElementById('main-viewport');
+      if (vp) vp.scrollTop = vp.scrollHeight;
+
+      const t0 = performance.now();
+      let ttft = null, acc = '';
+      currentAbortController = new AbortController();
+
+      const onChunk = (txt) => {
+        if (ttft === null) { ttft = ((performance.now() - t0) / 1000).toFixed(2); const lt = document.getElementById('live-ttft'); if (lt) lt.textContent = `⚡ ${ttft}s`; }
+        acc = txt;
+        const lp = document.getElementById('live-prose');
+        if (lp) lp.innerHTML = renderFormatted(acc) + '<span class="stream-cursor">▌</span>';
+        if (vp) vp.scrollTop = vp.scrollHeight;
+      };
+
+      try {
+        if (p === 'gemini') {
+          const payload = {
+            systemInstruction: { parts: [{ text: getTutorSystemPrompt() }] },
+            contents: chatHistory.slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] })),
+            ...(isTurboMode ? { generationConfig: { thinkingConfig: { thinkingBudget: 0 } } } : {})
+          };
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
+          const res = await callGeminiWithFallback(url, payload, currentAbortController.signal);
+          if (!res.ok) { const d = await res.json().catch(()=>({})); throw Object.assign(new Error(d?.error?.message || `HTTP ${res.status}`), { status: res.status }); }
+          acc = await readSSE(res, d => (d?.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join(''), onChunk);
+        } else if (p === 'anthropic') {
+          const base = (getProviderConfig(p).baseUrl || PROVIDER_CONFIGS.anthropic.defaultBaseUrl).replace(/\/+$/, '');
+          const res = await fetch(`${base}/messages`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+            body: JSON.stringify({ model, max_tokens: 2048, stream: true, system: getTutorSystemPrompt(), messages: chatHistory.slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text })) }),
+            signal: currentAbortController.signal
+          });
+          if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+          acc = await readSSE(res, d => (d?.type === 'content_block_delta' ? d.delta?.text || '' : ''), onChunk);
+        } else {
+          const base = (getProviderConfig(p).baseUrl || PROVIDER_CONFIGS[p].defaultBaseUrl).replace(/\/+$/, '');
+          const res = await fetch(`${base}/chat/completions`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+            body: JSON.stringify({ model, stream: true, messages: [{ role: 'system', content: getTutorSystemPrompt() }, ...chatHistory.slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }))] }),
+            signal: currentAbortController.signal
+          });
+          if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+          acc = await readSSE(res, d => d?.choices?.[0]?.delta?.content || '', onChunk);
+        }
+        chatHistory.push({ role: 'model', text: acc || '...', model, ttft });
+        safeSetStorage(STORAGE_CHAT, JSON.stringify(chatHistory.slice(-20)));
+      } catch (e) {
+        if (e.name !== 'AbortError') {
+          chatHistory.push({ role: 'model', text: `**Error:** ${explainApiError(e, e.status)}`, model });
+        } else if (acc) {
+          chatHistory.push({ role: 'model', text: acc, model, ttft });
+        }
+      } finally {
+        isGenerating = false; currentAbortController = null;
+        document.getElementById('btn-send')?.classList.remove('stop');
+        document.getElementById('icon-send')?.classList.remove('hidden');
+        document.getElementById('icon-stop')?.classList.add('hidden');
+        renderTutorStream();
+      }
+    }
+
+    /* =========================================================================
+       12. SAFE INITIALIZATION (LIGHT DEFAULT, TRY/CATCH, READY-STATE SAFE)
+       ========================================================================= */
+    function initApp() {
+      try {
+        const savedTheme = safeGetStorage(STORAGE_THEME, 'light');
+        applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+      } catch (_) {}
+      try { applyI18N(); } catch (_) {}
+      try { syncHeaderSubtitle(); } catch (_) {}
+      try { switchTab('vocab'); } catch (e) {
+        const ov = document.getElementById('diag-overlay');
+        const pre = document.getElementById('diag-pre');
+        if (ov && pre) {
+          pre.textContent = 'Init Error: ' + (e && (e.stack || e.message) || String(e));
+          ov.classList.add('active');
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp, { once: true });
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
